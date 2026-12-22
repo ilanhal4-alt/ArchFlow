@@ -7,34 +7,45 @@
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root {
-  --bg: #f5f3ef;
-  --bg2: #eae7e1;
-  --surface: #ffffff;
-  --surface2: #f9f8f6;
-  --surface3: #f0eee9;
-  --border: #e2ddd5;
-  --border2: #d4cec4;
-  --accent: #8b6914;
-  --accent2: #a47d1e;
-  --accent-light: #f5eddb;
-  --accent-lighter: #faf6ed;
-  --text: #2c2520;
-  --text2: #7a7068;
-  --text3: #a89e94;
-  --green: #2a7d3f;
-  --green-bg: #e8f5ec;
-  --yellow: #9a7210;
-  --yellow-bg: #fdf5e0;
-  --red: #c0392b;
-  --red-bg: #fde8e6;
-  --purple: #6c4ea0;
-  --purple-bg: #f0ebf7;
-  --blue: #2b6cb0;
-  --radius: 10px;
-  --radius-sm: 7px;
-  --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 0 0 1px rgba(0,0,0,0.03);
-  --shadow-md: 0 4px 12px rgba(0,0,0,0.07);
-  --shadow-lg: 0 8px 30px rgba(0,0,0,0.10);
+  /* רקע ומשטחים (60-70%) */
+  --bg: #F8F9FA;
+  --bg2: #EDF0F3;
+  --surface: #FFFFFF;
+  --surface2: #F8F9FA;
+  --surface3: #F1F3F5;
+  --border: #E6E9ED;
+  --border2: #D5DAE0;
+  /* טקסט (20%) */
+  --text: #1A1A1A;
+  --text2: #5C636B;
+  --text3: #8A929B;
+  /* צבע משני – תכלת (10%): סטטוסים, גרפים, אזורי מידע */
+  --info: #6BAED6;
+  --info-soft: #A7C7E7;
+  --info-bg: #EEF5FB;
+  --info-text: #2E6A96;
+  /* צבע הדגשה – זהב (5%): כפתורים מרכזיים, התראות, עדיפות */
+  --accent: #C5A059;
+  --accent2: #B48F48;
+  --accent-text: #8C6A2A;
+  --accent-light: #F5EDDC;
+  --accent-lighter: #FCF9F2;
+  --on-accent: #1A1A1A;
+  /* צבעי מצב */
+  --green: #2E8B57;
+  --green-bg: #E9F6EF;
+  --yellow: #A07A1F;
+  --yellow-bg: #FBF4E3;
+  --red: #C8463B;
+  --red-bg: #FCECEA;
+  --purple: #7357A8;
+  --purple-bg: #F2EEF9;
+  --blue: #2E6A96;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow: 0 1px 2px rgba(16,24,40,0.04), 0 0 0 1px rgba(16,24,40,0.02);
+  --shadow-md: 0 4px 14px rgba(16,24,40,0.06);
+  --shadow-lg: 0 12px 32px rgba(16,24,40,0.10);
 }
 
 * { margin:0; padding:0; box-sizing:border-box; }
@@ -47,7 +58,7 @@ body {
   direction: rtl;
 }
 
-::selection { background: var(--accent); color: #fff; }
+::selection { background: var(--info-soft); color: var(--text); }
 
 /* ===== TOPBAR ===== */
 .topbar {
@@ -61,13 +72,13 @@ body {
 
 .logo {
   font-size: 19px; font-weight: 800;
-  color: var(--accent);
+  color: var(--text);
   display: flex; align-items: center; gap: 8px;
 }
 .logo-icon {
-  width: 28px; height: 28px; background: var(--accent);
-  border-radius: 6px; display: flex; align-items: center; justify-content: center;
-  color: #fff; font-size: 14px; font-weight: 900;
+  width: 28px; height: 28px; background: var(--text);
+  border-radius: 7px; display: flex; align-items: center; justify-content: center;
+  color: var(--accent); font-size: 14px; font-weight: 900;
 }
 .logo span { color: var(--text3); font-weight: 400; font-size: 15px; margin-right: 2px; }
 
@@ -82,25 +93,25 @@ body {
   transition: all 0.2s;
 }
 .nav-tab:hover { color: var(--text); }
-.nav-tab.active { background: var(--surface); color: var(--accent); box-shadow: var(--shadow); font-weight: 600; }
+.nav-tab.active { background: var(--surface); color: var(--text); box-shadow: var(--shadow); font-weight: 600; }
 
 .topbar-actions { display: flex; gap: 10px; align-items: center; }
 
 .btn-primary {
-  padding: 8px 20px; background: var(--accent); color: #fff;
+  padding: 8px 20px; background: var(--accent); color: var(--on-accent);
   border: none; border-radius: var(--radius-sm);
   font-size: 13px; font-weight: 700; cursor: pointer;
   font-family: 'Heebo', sans-serif; transition: all 0.2s;
-  box-shadow: 0 2px 6px rgba(139,105,20,0.2);
+  box-shadow: 0 2px 6px rgba(197,160,89,0.25);
 }
-.btn-primary:hover { background: var(--accent2); box-shadow: 0 4px 12px rgba(139,105,20,0.25); transform: translateY(-1px); }
+.btn-primary:hover { background: var(--accent2); box-shadow: 0 4px 12px rgba(197,160,89,0.30); transform: translateY(-1px); }
 
 /* ===== MAIN ===== */
 .main { padding: 28px 32px; max-width: 1500px; margin: 0 auto; }
 
 /* ===== STATS ===== */
 .stats-row {
-  display: grid; grid-template-columns: repeat(4, 1fr);
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   gap: 14px; margin-bottom: 24px;
 }
 .stat-card {
@@ -118,9 +129,9 @@ body {
 .stat-value { font-size: 32px; font-weight: 900; line-height: 1; }
 .stat-sub { font-size: 12px; color: var(--text2); margin-top: 5px; }
 .stat-card.s-total .stat-value { color: var(--text); }
-.stat-card.s-total::after { background: var(--accent); }
-.stat-card.s-high .stat-value { color: var(--red); }
-.stat-card.s-high::after { background: var(--red); }
+.stat-card.s-total::after { background: var(--info); }
+.stat-card.s-high .stat-value { color: var(--accent-text); }
+.stat-card.s-high::after { background: var(--accent); }
 .stat-card.s-blocked .stat-value { color: var(--purple); }
 .stat-card.s-blocked::after { background: var(--purple); }
 .stat-card.s-avg .stat-value { color: var(--green); }
@@ -128,10 +139,10 @@ body {
 
 /* ===== ATTENTION BANNER ===== */
 .attention {
-  background: var(--accent-lighter); border: 1px solid #e8dfc5;
+  background: var(--accent-lighter); border: 1px solid #EBDDBE;
   border-radius: var(--radius); padding: 18px 24px; margin-bottom: 24px;
 }
-.attention-title { font-size: 12px; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 12px; }
+.attention-title { font-size: 12px; font-weight: 700; color: var(--accent-text); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 12px; }
 .attention-chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .att-chip {
   display: inline-flex; align-items: center; gap: 7px;
@@ -140,7 +151,7 @@ body {
   font-size: 12px; cursor: pointer; transition: all 0.2s;
   box-shadow: 0 1px 2px rgba(0,0,0,0.04);
 }
-.att-chip:hover { border-color: var(--accent); box-shadow: var(--shadow); }
+.att-chip:hover { border-color: var(--info); box-shadow: var(--shadow); }
 .att-chip .chip-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
 .att-chip .chip-name { font-weight: 700; color: var(--text); }
 .att-chip .chip-task { color: var(--text2); }
@@ -156,8 +167,8 @@ body {
   font-family: 'Heebo', sans-serif; font-weight: 500;
   transition: all 0.2s;
 }
-.filter-btn:hover { border-color: var(--accent); color: var(--accent); }
-.filter-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.filter-btn:hover { border-color: var(--info); color: var(--info-text); }
+.filter-btn.active { background: var(--info-bg); color: var(--info-text); border-color: var(--info); font-weight: 700; }
 
 /* ===== TABLE ===== */
 .data-table {
@@ -188,7 +199,7 @@ body {
 .task-step { font-size: 11px; color: var(--text3); margin-top: 2px; }
 
 .prog-bar { width: 100%; height: 5px; background: var(--bg2); border-radius: 99px; overflow: hidden; }
-.prog-fill { height: 100%; background: var(--accent); border-radius: 99px; transition: width 0.4s; }
+.prog-fill { height: 100%; background: var(--info); border-radius: 99px; transition: width 0.4s; }
 .prog-text { font-size: 11px; color: var(--text3); margin-top: 4px; }
 
 /* badges */
@@ -198,12 +209,12 @@ body {
   font-size: 11px; font-weight: 600;
 }
 .badge .bdot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
-.b-waiting { background: var(--red-bg); color: var(--red); }
-.b-inprog { background: var(--yellow-bg); color: var(--yellow); }
+.b-waiting { background: var(--surface3); color: var(--text2); }
+.b-inprog { background: var(--info-bg); color: var(--info-text); }
 .b-done { background: var(--green-bg); color: var(--green); }
 .b-blocked { background: var(--purple-bg); color: var(--purple); }
 
-.priority-high { color: var(--red); font-size: 12px; font-weight: 700; }
+.priority-high { color: var(--accent-text); font-size: 12px; font-weight: 700; }
 .priority-low { color: var(--text3); font-size: 12px; }
 
 .del-row {
@@ -233,7 +244,7 @@ body {
   display: flex; align-items: center; gap: 6px; transition: all 0.2s;
   box-shadow: var(--shadow);
 }
-.btn-back:hover { border-color: var(--accent); color: var(--accent); }
+.btn-back:hover { border-color: var(--info); color: var(--info-text); }
 
 .detail-actions {
   display: flex; flex-direction: column; align-items: flex-end; gap: 8px;
@@ -241,7 +252,7 @@ body {
 .detail-progress {
   font-size: 13px; color: var(--text2); text-align: left;
 }
-.detail-progress strong { font-size: 26px; font-weight: 900; color: var(--accent); }
+.detail-progress strong { font-size: 26px; font-weight: 900; color: var(--info-text); }
 
 .btn-sec {
   padding: 7px 16px; background: var(--surface); border: 1px solid var(--border);
@@ -250,7 +261,7 @@ body {
   display: flex; align-items: center; gap: 6px; transition: all 0.2s;
   box-shadow: var(--shadow);
 }
-.btn-sec:hover { border-color: var(--accent); color: var(--accent); }
+.btn-sec:hover { border-color: var(--info); color: var(--info-text); }
 
 .btn-danger {
   padding: 7px 16px; background: var(--surface); border: 1px solid #f0c4c0;
@@ -273,7 +284,7 @@ body {
   font-size: 12px; font-weight: 800; z-index: 2; flex-shrink: 0;
 }
 .pipe-dot.pd-done { background: var(--green); color: #fff; }
-.pipe-dot.pd-active { background: var(--accent); color: #fff; box-shadow: 0 0 0 4px var(--accent-light); }
+.pipe-dot.pd-active { background: var(--info); color: #fff; box-shadow: 0 0 0 4px var(--info-bg); }
 .pipe-dot.pd-waiting { background: var(--surface3); color: var(--text3); border: 2px solid var(--border); }
 .pipe-dot.pd-blocked { background: var(--purple-bg); color: var(--purple); border: 2px dashed var(--purple); }
 
@@ -290,21 +301,21 @@ body {
   transition: all 0.2s; box-shadow: var(--shadow);
 }
 .pipe-card.pc-active {
-  border-color: #d4bf7e; background: var(--accent-lighter);
-  box-shadow: 0 2px 10px rgba(139,105,20,0.08);
+  border-color: var(--info-soft); background: var(--info-bg);
+  box-shadow: 0 2px 10px rgba(107,174,214,0.12);
 }
 .pipe-card.pc-done { opacity: 0.55; }
-.pipe-card.pc-blocked { border-color: #c9b8e8; background: #faf8fd; }
+.pipe-card.pc-blocked { border-color: #CDBFE6; background: #FAF8FD; }
 
 .pipe-title-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .pipe-name { font-weight: 700; font-size: 14px; color: var(--text); }
-.pipe-custom { font-size: 10px; color: var(--accent); font-weight: 700; margin-right: 4px; }
+.pipe-custom { font-size: 10px; color: var(--accent-text); font-weight: 700; margin-right: 4px; }
 .pipe-desc { font-size: 12px; color: var(--text2); margin-top: 4px; line-height: 1.6; }
 .pipe-note { background: var(--surface2); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 10px 14px; margin-top: 8px; font-size: 12px; color: var(--text2); line-height: 1.6; }
 
 .pipe-actions { display: flex; gap: 7px; margin-top: 10px; flex-wrap: wrap; }
 .btn-complete {
-  padding: 6px 14px; background: var(--accent); color: #fff;
+  padding: 6px 14px; background: var(--accent); color: var(--on-accent);
   border: none; border-radius: 6px; font-size: 12px; font-weight: 700;
   cursor: pointer; font-family: 'Heebo', sans-serif; transition: all 0.2s;
 }
@@ -315,7 +326,7 @@ body {
   border-radius: 6px; font-size: 11px; color: var(--text2); cursor: pointer;
   font-family: 'Heebo', sans-serif; transition: all 0.2s;
 }
-.btn-sm:hover { border-color: var(--accent); color: var(--accent); }
+.btn-sm:hover { border-color: var(--info); color: var(--info-text); }
 
 .btn-sm-del {
   padding: 3px 8px; background: none; border: 1px solid var(--border);
@@ -335,9 +346,9 @@ body {
   padding: 5px 10px; background: var(--surface2);
   border: 1px solid var(--border); border-radius: 6px; font-size: 12px;
 }
-.att-chip2 a { color: var(--accent); text-decoration: none; font-weight: 500; }
+.att-chip2 a { color: var(--info-text); text-decoration: none; font-weight: 500; }
 .att-chip2 a:hover { text-decoration: underline; }
-.att-chip2 .att-file-name { color: var(--accent); cursor: pointer; font-weight: 500; }
+.att-chip2 .att-file-name { color: var(--info-text); cursor: pointer; font-weight: 500; }
 .att-chip2 .att-del-btn {
   background: none; border: none; color: var(--text3); cursor: pointer;
   padding: 0 2px; font-size: 12px; transition: color 0.2s;
@@ -350,7 +361,7 @@ body {
   font-family: 'Heebo', sans-serif; display: inline-flex; align-items: center; gap: 5px;
   transition: all 0.2s;
 }
-.btn-attach:hover { border-color: var(--accent); color: var(--accent); }
+.btn-attach:hover { border-color: var(--info); color: var(--info-text); }
 
 /* ===== MODAL ===== */
 .modal-overlay {
@@ -377,7 +388,7 @@ body {
   color: var(--text); font-family: 'Heebo', sans-serif; font-size: 14px;
   outline: none; transition: all 0.2s; direction: rtl;
 }
-.form-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-light); }
+.form-input:focus { border-color: var(--info); box-shadow: 0 0 0 3px var(--info-bg); }
 .modal-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 24px; }
 .btn-cancel {
   padding: 9px 20px; background: none; border: 1px solid var(--border);
@@ -386,7 +397,7 @@ body {
 }
 .btn-cancel:hover { border-color: var(--text3); color: var(--text); }
 .btn-save {
-  padding: 9px 22px; background: var(--accent); color: #fff;
+  padding: 9px 22px; background: var(--accent); color: var(--on-accent);
   border: none; border-radius: var(--radius-sm); cursor: pointer;
   font-family: 'Heebo', sans-serif; font-size: 14px; font-weight: 700; transition: all 0.2s;
 }
@@ -409,7 +420,94 @@ body {
 ::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 99px; }
 ::-webkit-scrollbar-thumb:hover { background: var(--text3); }
 
+/* ===== ADDITIONS v2 ===== */
+.save-status { font-size: 12px; color: var(--text3); min-width: 70px; text-align: center; white-space: nowrap; }
+.save-status.saving { color: var(--yellow); }
+.save-status.saved { color: var(--green); }
+.save-status.error, .save-status.offline { color: var(--red); font-weight: 700; }
+.offline-banner { background: var(--red-bg); color: var(--red); border: 1px solid #f5c4c0; border-radius: var(--radius); padding: 12px 18px; margin-bottom: 18px; font-size: 13px; font-weight: 600; }
+.search-input {
+  padding: 7px 14px; border: 1px solid var(--border); border-radius: 20px;
+  background: var(--surface); font-family: 'Heebo', sans-serif; font-size: 13px;
+  color: var(--text); outline: none; width: 220px; transition: all 0.2s;
+}
+.search-input:focus { border-color: var(--info); box-shadow: 0 0 0 3px var(--info-bg); }
+.bar-tools { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.sort-select { padding: 6px 10px; border: 1px solid var(--border); border-radius: 20px; background: var(--surface); font-family: 'Heebo', sans-serif; font-size: 12px; color: var(--text2); }
+.client-notes { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 10px 14px; margin-top: 10px; font-size: 13px; color: var(--text2); line-height: 1.6; white-space: pre-wrap; max-width: 700px; }
+.detail-sub a { color: var(--info-text); text-decoration: none; }
+.toast {
+  position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+  background: var(--text); color: #fff; padding: 10px 20px; border-radius: 8px;
+  font-size: 13px; z-index: 2000; box-shadow: var(--shadow-lg); max-width: 90vw;
+  animation: modalIn 0.2s ease;
+}
+.toast.err { background: var(--red); }
+.done-date { font-size: 11px; color: var(--green); }
+.att-chip.stale .chip-task { color: var(--info-text); }
+.nav-count { font-size: 11px; color: var(--text3); margin-right: 3px; }
+
+/* ===== v3: domains, board, payments ===== */
+.domain-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+.domain-btn { padding: 8px 16px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); font-family: 'Heebo', sans-serif; font-size: 13px; font-weight: 600; color: var(--text2); cursor: pointer; transition: all .2s; }
+.domain-btn:hover { border-color: var(--info); color: var(--info-text); }
+.domain-btn.active { background: var(--text); color: #fff; border-color: var(--text); }
+.domain-btn.active .nav-count { color: var(--accent); }
+.domain-tag { display: inline-block; font-size: 10.5px; font-weight: 600; padding: 1px 8px; border-radius: 99px; margin-top: 4px; background: var(--surface3); color: var(--text2); }
+.dt-arch { background: var(--info-bg); color: var(--info-text); }
+.dt-permit { background: var(--surface3); color: var(--text2); }
+.dt-neigh { background: var(--green-bg); color: var(--green); }
+.owner-chip { font-size: 11px; color: var(--text2); background: var(--surface3); padding: 2px 8px; border-radius: 99px; white-space: nowrap; }
+.phase-head { display: flex; justify-content: space-between; align-items: center; margin: 14px 62px 8px 0; padding-bottom: 4px; border-bottom: 2px solid var(--border); font-size: 13px; font-weight: 800; color: var(--text); }
+.phase-head:first-child { margin-top: 0; }
+.pipe-pays { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.pay-link { font-size: 11.5px; color: var(--accent-text); font-weight: 600; }
+.board-group { margin-bottom: 22px; }
+.board-title { font-size: 14px; font-weight: 800; margin-bottom: 8px; }
+.board-row { display: grid; grid-template-columns: 1.6fr 3fr 0.9fr 1.1fr auto; gap: 10px; padding: 12px 20px; border-bottom: 1px solid var(--border); align-items: center; }
+.board-row:last-child { border-bottom: none; }
+.board-row:hover { background: var(--surface2); }
+.board-client { cursor: pointer; }
+.board-actions { display: flex; gap: 6px; }
+.pay-panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 22px; margin-bottom: 24px; box-shadow: var(--shadow); }
+.pay-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; }
+.pay-total { font-size: 13px; color: var(--text2); }
+.pay-summary { display: flex; gap: 18px; flex-wrap: wrap; font-size: 13px; color: var(--text2); padding: 10px 14px; background: var(--surface2); border-radius: var(--radius-sm); margin-bottom: 6px; }
+.pay-row { display: grid; grid-template-columns: 2.2fr 1fr 1.3fr 2.5fr; gap: 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--border); }
+.pay-row:last-child { border-bottom: none; }
+.pay-name { font-weight: 700; font-size: 14px; }
+.pay-pct { font-size: 11px; color: var(--text3); font-weight: 500; }
+.pay-sub { font-size: 11.5px; color: var(--text3); margin-top: 2px; }
+.pay-amt { font-weight: 700; font-size: 14px; }
+.pay-actions { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.pay-actions a.btn-sm { text-decoration: none; }
+.pay-state { display: inline-block; font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 99px; white-space: nowrap; }
+.ps-future { background: var(--surface3); color: var(--text3); }
+.ps-due { background: var(--accent-light); color: var(--accent-text); }
+.ps-requested { background: var(--info-bg); color: var(--info-text); }
+.ps-overdue { background: var(--red-bg); color: var(--red); }
+.ps-invoice { background: var(--purple-bg); color: var(--purple); }
+.ps-closed { background: var(--green-bg); color: var(--green); }
+.fin-row { grid-template-columns: 1.6fr 2.4fr 1.2fr 1.6fr !important; }
+.fin-nofee { padding: 14px 22px; font-size: 12.5px; color: var(--text2); background: var(--surface2); border-top: 1px solid var(--border); }
+.fin-nofee a { color: var(--info-text); cursor: pointer; text-decoration: underline; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.form-sep { font-size: 12px; font-weight: 800; color: var(--text); margin: 18px 0 10px; padding-top: 12px; border-top: 1px solid var(--border); }
+.detail-tools { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.detail-tools label { font-size: 12px; color: var(--text2); display: flex; gap: 6px; align-items: center; cursor: pointer; }
+
 @media (max-width: 900px) {
+  .board-row { grid-template-columns: 1fr 1fr; }
+  .pay-row { grid-template-columns: 1fr 1fr; }
+  .pay-actions { justify-content: flex-start; grid-column: 1 / -1; }
+  .phase-head { margin-right: 0; }
+  .form-row { grid-template-columns: 1fr; }
+  .topbar { flex-wrap: wrap; height: auto; padding: 10px 16px; gap: 8px; }
+  .topbar-actions { flex-wrap: wrap; }
+  .section-bar { flex-wrap: wrap; gap: 8px; }
+  .search-input { width: 100%; }
+  .detail-top { flex-direction: column; }
+  .detail-actions { align-items: stretch; }
   .stats-row { grid-template-columns: repeat(2, 1fr); }
   .t-header, .t-row { grid-template-columns: 2fr 2fr 1fr 1fr; }
   .t-header > :nth-child(5), .t-header > :nth-child(6),
@@ -426,10 +524,14 @@ body {
     ArchFlow <span>ניהול תיקים</span>
   </div>
   <div class="nav-tabs">
-    <button class="nav-tab active" onclick="showPage('overview')">מבט על</button>
-    <button class="nav-tab" onclick="showPage('clients')">כל הלקוחות</button>
+    <button class="nav-tab active" data-page="overview" onclick="showPage('overview')">מבט על</button>
+    <button class="nav-tab" data-page="board" onclick="showPage('board')">לוח משימות</button>
+    <button class="nav-tab" data-page="finance" onclick="showPage('finance')">כספים</button>
+    <button class="nav-tab" data-page="clients" onclick="showPage('clients')">כל הלקוחות</button>
+    <button class="nav-tab" data-page="archive" onclick="showPage('archive')">ארכיון <span class="nav-count" id="archive-count"></span></button>
   </div>
   <div class="topbar-actions">
+    <span class="save-status" id="save-status"></span>
     <button class="btn-sec" onclick="exportBackup()">⬇️ ייצוא גיבוי</button>
     <button class="btn-sec" onclick="openImportBackup()">⬆️ ייבוא גיבוי</button>
     <input id="backup-file-input" type="file" accept=".json,application/json" class="hidden" onchange="importBackupFile(event)">
@@ -438,6 +540,10 @@ body {
 </div>
 
 <div class="main">
+
+  <div class="offline-banner hidden" id="offline-banner">⚠ אין חיבור לענן. המערכת מציגה עותק מקומי. שינויים יישמרו לענן כשהחיבור יחזור. אל תסגור את הדף.</div>
+
+  <div class="domain-bar" id="domain-bar"></div>
 
   <!-- OVERVIEW PAGE -->
   <div id="page-overview">
@@ -448,11 +554,16 @@ body {
     </div>
     <div class="section-bar">
       <div class="section-title">תיקים פעילים</div>
-      <div class="filters">
-        <button class="filter-btn active" onclick="setFilter('all',this)">הכל</button>
-        <button class="filter-btn" onclick="setFilter('waiting',this)">ממתין</button>
-        <button class="filter-btn" onclick="setFilter('inprog',this)">בתהליך</button>
-        <button class="filter-btn" onclick="setFilter('blocked',this)">חסום</button>
+      <div class="bar-tools">
+        <input class="search-input" id="search-overview" placeholder="🔍 חיפוש לקוח, כתובת, טלפון..." oninput="setSearch(this.value)">
+        <div class="filters">
+          <button class="filter-btn active" onclick="setFilter('all',this)">הכל</button>
+          <button class="filter-btn" onclick="setFilter('waiting',this)">ממתין</button>
+          <button class="filter-btn" onclick="setFilter('inprog',this)">בתהליך</button>
+          <button class="filter-btn" onclick="setFilter('blocked',this)">חסום</button>
+          <button class="filter-btn" onclick="setFilter('high',this)">עדיפות גבוהה</button>
+          <button class="filter-btn" onclick="setFilter('stale',this)">תקוע 14+ יום</button>
+        </div>
       </div>
     </div>
     <div class="data-table">
@@ -463,10 +574,69 @@ body {
 
   <!-- CLIENTS PAGE -->
   <div id="page-clients" class="hidden">
-    <div class="section-bar"><div class="section-title">כל הלקוחות</div></div>
+    <div class="section-bar">
+      <div class="section-title">כל הלקוחות</div>
+      <div class="bar-tools">
+        <input class="search-input" id="search-clients" placeholder="🔍 חיפוש לקוח, כתובת, טלפון..." oninput="setSearch(this.value)">
+        <select class="sort-select" id="sort-select" onchange="setSort(this.value)">
+          <option value="none">מיון: לפי סדר יצירה</option>
+          <option value="updated">עדכון אחרון</option>
+          <option value="name">שם (א-ת)</option>
+          <option value="progress">התקדמות</option>
+          <option value="priority">עדיפות</option>
+          <option value="days">ימים בשלב הנוכחי</option>
+        </select>
+      </div>
+    </div>
     <div class="data-table">
       <div class="t-header"><div>לקוח</div><div>משימה נוכחית</div><div>התקדמות</div><div>סטטוס</div><div>עדיפות</div><div>עדכון אחרון</div></div>
       <div id="clients-rows"></div>
+    </div>
+  </div>
+
+  <!-- BOARD PAGE -->
+  <div id="page-board" class="hidden">
+    <div class="section-bar">
+      <div class="section-title">לוח משימות – כל הלקוחות</div>
+      <div class="bar-tools">
+        <input class="search-input" id="search-board" placeholder="🔍 חיפוש לקוח..." oninput="setSearch(this.value)">
+        <select class="sort-select" id="board-owner" onchange="setBoardOwner(this.value)"></select>
+      </div>
+    </div>
+    <div id="board"></div>
+  </div>
+
+  <!-- FINANCE PAGE -->
+  <div id="page-finance" class="hidden">
+    <div class="stats-row" id="fin-stats"></div>
+    <div class="section-bar">
+      <div class="section-title">תשלומים</div>
+      <div class="bar-tools">
+        <input class="search-input" id="search-finance" placeholder="🔍 חיפוש לקוח..." oninput="setSearch(this.value)">
+        <div class="filters">
+          <button class="filter-btn active" onclick="setFinFilter('action',this)">לפעולה</button>
+          <button class="filter-btn" onclick="setFinFilter('all',this)">הכל</button>
+          <button class="filter-btn" onclick="setFinFilter('paid',this)">שולמו</button>
+        </div>
+      </div>
+    </div>
+    <div class="data-table">
+      <div class="t-header fin-row"><div>לקוח</div><div>שלב תשלום</div><div>סכום</div><div>מצב</div></div>
+      <div id="fin-rows"></div>
+    </div>
+  </div>
+
+  <!-- ARCHIVE PAGE -->
+  <div id="page-archive" class="hidden">
+    <div class="section-bar">
+      <div class="section-title">ארכיון — תיקים סגורים</div>
+      <div class="bar-tools">
+        <input class="search-input" id="search-archive" placeholder="🔍 חיפוש בארכיון..." oninput="setSearch(this.value)">
+      </div>
+    </div>
+    <div class="data-table">
+      <div class="t-header"><div>לקוח</div><div>משימה נוכחית</div><div>התקדמות</div><div>סטטוס</div><div>עדיפות</div><div>עדכון אחרון</div></div>
+      <div id="archive-rows"></div>
     </div>
   </div>
 
@@ -478,14 +648,21 @@ body {
         <div class="detail-title" id="d-name"></div>
         <div class="detail-sub" id="d-sub"></div>
         <div id="d-days" style="margin-top:6px"></div>
+        <div id="d-notes" class="client-notes hidden"></div>
         <button class="btn-sec" style="margin-top:10px" onclick="openEditClient()">✏️ ערוך פרטי לקוח</button>
       </div>
       <div class="detail-actions">
         <div class="detail-progress" id="d-progress"></div>
         <button class="btn-primary" style="font-size:12px;padding:7px 14px" onclick="openAddTask()">➕ הוסף משימה</button>
         <button class="btn-sec" onclick="openDuplicate()">📋 שכפל כתבנית</button>
+        <button class="btn-sec" id="btn-archive" onclick="toggleArchive()">📦 העבר לארכיון</button>
         <button class="btn-danger" id="btn-del-detail" onclick="deleteCurrentClient()">🗑 מחק לקוח</button>
       </div>
+    </div>
+    <div id="pay-panel"></div>
+    <div class="detail-tools">
+      <div class="section-title">משימות</div>
+      <label><input type="checkbox" onchange="toggleHideDone(this.checked)"> הסתר משימות שהושלמו</label>
     </div>
     <div class="pipeline" id="pipeline"></div>
   </div>
@@ -498,8 +675,11 @@ body {
     <div class="modal-title">לקוח חדש</div>
     <div class="form-group"><label class="form-label">שם הלקוח</label><input class="form-input" id="nc-name" placeholder="משפחת כהן"></div>
     <div class="form-group"><label class="form-label">כתובת הנכס</label><input class="form-input" id="nc-address" placeholder="רח' הרצל 12, תל אביב"></div>
-    <div class="form-group"><label class="form-label">סוג פרויקט</label>
-      <select class="form-input" id="nc-type"><option value="הסדרה והיתר בנייה">הסדרה והיתר בנייה</option><option value="תכנון בית פרטי">תכנון בית פרטי</option><option value="שיפוץ">שיפוץ</option><option value="בנייה חדשה">בנייה חדשה</option></select>
+<div class="form-group"><label class="form-label">תחום</label><select class="form-input" id="nc-domain" onchange="fillTypeSelect('nc')"><option value="arch">🏠 תכנון אדריכלי (בית פרטי / שיפוץ)</option><option value="permit">📋 הסדרה והיתר בנייה</option><option value="neigh">🏘 שכונות חדשות בישובים</option></select></div>
+    <div class="form-group"><label class="form-label">סוג פרויקט</label><select class="form-input" id="nc-type"></select></div>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">טלפון</label><input class="form-input" id="nc-phone" dir="ltr" placeholder="050-0000000"></div>
+      <div class="form-group"><label class="form-label">שכר טרחה (₪ לפני מע"מ)</label><input class="form-input" id="nc-fee" inputmode="decimal" placeholder="אפשר להזין אחר כך"></div>
     </div>
     <div class="form-group"><label class="form-label">עדיפות</label>
       <select class="form-input" id="nc-priority"><option value="high">גבוהה</option><option value="low" selected>נמוכה</option></select>
@@ -519,9 +699,8 @@ body {
     <div class="form-group"><label class="form-label">שם הלקוח</label><input class="form-input" id="ec-name"></div>
     <div class="form-group"><label class="form-label">כתובת / עיר</label><input class="form-input" id="ec-address"></div>
     <div class="form-group"><label class="form-label">טלפון</label><input class="form-input" id="ec-phone" dir="ltr" placeholder="050-0000000"></div>
-    <div class="form-group"><label class="form-label">סוג פרויקט</label>
-      <select class="form-input" id="ec-type"><option value="הסדרה והיתר בנייה">הסדרה והיתר בנייה</option><option value="תכנון בית פרטי">תכנון בית פרטי</option><option value="שיפוץ">שיפוץ</option><option value="בנייה חדשה">בנייה חדשה</option></select>
-    </div>
+<div class="form-group"><label class="form-label">תחום</label><select class="form-input" id="ec-domain" onchange="fillTypeSelect('ec')"><option value="arch">🏠 תכנון אדריכלי (בית פרטי / שיפוץ)</option><option value="permit">📋 הסדרה והיתר בנייה</option><option value="neigh">🏘 שכונות חדשות בישובים</option></select></div>
+    <div class="form-group"><label class="form-label">סוג פרויקט</label><select class="form-input" id="ec-type"></select></div>
     <div class="form-group"><label class="form-label">עדיפות</label>
       <select class="form-input" id="ec-priority"><option value="high">גבוהה</option><option value="low">נמוכה</option></select>
     </div>
@@ -551,11 +730,11 @@ body {
 <div class="modal-overlay hidden" id="m-duplicate">
   <div class="modal">
     <div class="modal-title">📋 שכפל כתבנית ללקוח חדש</div>
-    <div style="font-size:13px;color:var(--text2);margin-bottom:18px;line-height:1.6">כל המשימות של הלקוח הנוכחי יועתקו ללקוח חדש מאפס.</div>
+    <div style="font-size:13px;color:var(--text2);margin-bottom:18px;line-height:1.6">כל המשימות ושלבי התשלום של הלקוח הנוכחי יועתקו ללקוח חדש מאפס. שכר הטרחה לא מועתק.</div>
     <div class="form-group"><label class="form-label">שם הלקוח החדש</label><input class="form-input" id="dup-name"></div>
     <div class="form-group"><label class="form-label">כתובת / עיר</label><input class="form-input" id="dup-address"></div>
     <div class="form-group"><label class="form-label">סוג פרויקט</label>
-      <select class="form-input" id="dup-type"><option value="הסדרה והיתר בנייה">הסדרה והיתר בנייה</option><option value="תכנון בית פרטי">תכנון בית פרטי</option><option value="שיפוץ">שיפוץ</option><option value="בנייה חדשה">בנייה חדשה</option></select>
+      <select class="form-input" id="dup-type"></select>
     </div>
     <div class="form-group"><label class="form-label">עדיפות</label>
       <select class="form-input" id="dup-priority"><option value="high">גבוהה</option><option value="low" selected>נמוכה</option></select>
@@ -573,9 +752,63 @@ body {
     <div class="modal-title">✒️ עריכת משימה</div>
     <div class="form-group"><label class="form-label">כותרת</label><input class="form-input" id="et-name"></div>
     <div class="form-group"><label class="form-label">תיאור</label><textarea class="form-input" id="et-desc" rows="3" style="min-height:70px;resize:vertical"></textarea></div>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">תאריך יעד</label><input class="form-input" type="date" id="et-due"></div>
+      <div class="form-group"><label class="form-label">אחראי</label><input class="form-input" id="et-owner" list="owners-list" placeholder="שם"></div>
+    </div>
+    <div class="form-group"><label class="form-label">שלב (קבוצה)</label><input class="form-input" id="et-phase" list="phases-list"></div>
+    <datalist id="phases-list"></datalist>
     <div class="modal-actions">
       <button class="btn-cancel" onclick="closeModal('m-edit-task')">ביטול</button>
       <button class="btn-save" onclick="saveEditTask()">שמור</button>
+    </div>
+  </div>
+</div>
+
+<datalist id="owners-list"></datalist>
+
+<!-- FEE MODAL -->
+<div class="modal-overlay hidden" id="m-fee">
+  <div class="modal modal-sm">
+    <div class="modal-title">💰 שכר טרחה</div>
+    <div class="form-group"><label class="form-label">שכר טרחה כולל (₪ לפני מע"מ)</label><input class="form-input" id="fee-total" inputmode="decimal"></div>
+    <div class="form-group"><label class="form-label">מע"מ (%)</label><input class="form-input" id="fee-vat" inputmode="decimal"></div>
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeModal('m-fee')">ביטול</button>
+      <button class="btn-save" onclick="saveFee()">שמור</button>
+    </div>
+  </div>
+</div>
+
+<!-- PAYMENT MODAL -->
+<div class="modal-overlay hidden" id="m-pay">
+  <div class="modal">
+    <div class="modal-title" id="pm-title">שלב תשלום</div>
+    <div class="form-group"><label class="form-label">שם השלב</label><input class="form-input" id="pm-name" placeholder="למשל: הגשת בקשה להיתר"></div>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">אחוז משכר הטרחה</label><input class="form-input" id="pm-pct" inputmode="decimal"></div>
+      <div class="form-group"><label class="form-label">סכום קבוע (לפני מע"מ)</label><input class="form-input" id="pm-amount" inputmode="decimal"></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">המשימה שמזכה בתשלום</label><select class="form-input" id="pm-trigger"></select></div>
+      <div class="form-group"><label class="form-label">מתי</label><select class="form-input" id="pm-on"><option value="done">בסיום המשימה</option><option value="start">כשמגיעים למשימה</option></select></div>
+    </div>
+    <div class="form-group"><label class="form-label">או: תאריך לתשלום</label><input class="form-input" type="date" id="pm-due"></div>
+    <div class="form-sep">מעקב גבייה</div>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">נשלחה דרישת תשלום</label><input class="form-input" type="date" id="pm-req"></div>
+      <div class="form-group"><label class="form-label">התקבל תשלום</label><input class="form-input" type="date" id="pm-paid"></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">סכום שהתקבל (כולל מע"מ)</label><input class="form-input" id="pm-paidamt" inputmode="decimal"></div>
+      <div class="form-group"><label class="form-label">אמצעי תשלום</label><select class="form-input" id="pm-method"><option value=""></option><option>העברה בנקאית</option><option>צ'ק</option><option>אשראי</option><option>ביט / פייבוקס</option><option>מזומן</option></select></div>
+    </div>
+    <div class="form-group"><label class="form-label">מס' חשבונית מס קבלה</label><input class="form-input" id="pm-inv" dir="ltr" placeholder="מספר המסמך ב-Morning"></div>
+    <div class="form-group"><label class="form-label">הערה</label><input class="form-input" id="pm-note"></div>
+    <div class="modal-actions">
+      <button class="btn-danger" id="pm-del" onclick="deletePay()" style="margin-left:auto">🗑 מחק</button>
+      <button class="btn-cancel" onclick="closeModal('m-pay')">ביטול</button>
+      <button class="btn-save" onclick="savePay()">שמור</button>
     </div>
   </div>
 </div>
@@ -608,7 +841,7 @@ body {
 <script type="module">
 // ========== FIREBASE ==========
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-import { getFirestore, doc, setDoc, getDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+import { getFirestore, doc, setDoc, getDoc, deleteDoc, onSnapshot, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyAU43N99j-RdaYiwCPgB2sxhl8ofii2G5A",
@@ -626,41 +859,166 @@ const CHUNK_SIZE = 600000; // chars; safely below Firestore's 1 MiB document lim
 let isSaving = false;
 let lastLoadedVersion = null;
 
-// ========== DEFAULT TASKS (מתבנית סימון) ==========
-const DEFAULT_TASKS = [
-  { name: "פתיחת תיק וקליטת לקוח", desc: "פתיחת תיק, רישום פרטי הלקוח, הסכם שכר טרחה וגביית מקדמה" },
-  { name: "איסוף מסמכים מהלקוח", desc: "נסח טאבו, תכניות קיימות, תצ\"א, אסמכתאות בעלות ומסמכים נלווים" },
-  { name: "בדיקת זכויות ותב\"ע", desc: "בדיקת תכנית בניין עיר, זכויות הבנייה, מגבלות ותנאים מיוחדים" },
-  { name: "מדידה / מפה מצבית", desc: "מדידה מקצועית של הנכס והכנת מפה מצבית מעודכנת" },
-  { name: "בקשה לתיק מידע ברישוי זמין", desc: "הגשת בקשה לתיק מידע דרך מערכת רישוי זמין" },
-  { name: "סקיצה ראשונית", desc: "הכנת סקיצה אדריכלית ראשונית המשקפת את צרכי הלקוח והזכויות" },
-  { name: "אישור לקוח לסקיצה", desc: "הצגת הסקיצה ללקוח, קבלת הערות ואישור להמשך" },
-  { name: "הכנת גרמושקה", desc: "הכנת תכניות אדריכליות מלאות: מגרש, קומות, חזיתות, חתכים" },
-  { name: "תשלום ב' - הכנת גרמושקה", desc: "גביית תשלום שלב ב' עבור הכנת הגרמושקה" },
-  { name: "הדפסת גרמושקה והחתמת לקוח ישוב מועצה", desc: "הדפסת התכניות, חתימת הלקוח ואישור ישוב/מועצה" },
-  { name: "פטור מפקיר לממד קיים", desc: "קבלת פטור מפיקוח עבור ממד קיים" },
-  { name: "סריקת גרמושקה חתומה", desc: "סריקה דיגיטלית של הגרמושקה לאחר חתימות" },
-  { name: "משרד החקלאות: אגרה מסמכים ושידור במקוון", desc: "תשלום אגרה, הכנת מסמכים ושידורם לאתר משרד החקלאות" },
-  { name: "תכנון ממד לבית שני - הצגה ללקוח וטיפול מהנדס", desc: "תכנון ממד לבית השני, הצגה ללקוח ותיאום עם מהנדס" },
-  { name: "תיאום יועצים", desc: "תיאום עם מהנדס קונסטרוקציה, יועץ ביוב, חשמל וכל יועץ נדרש" },
-  { name: "חתימות נדרשות", desc: "קבלת חתימות בעלים, שכנים מסכימים ויועצים על התכניות" },
-  { name: "פתיחת בקשה ברישוי זמין", desc: "הגשת הבקשה להיתר בנייה דרך מערכת רישוי זמין של הרשות" },
-  { name: "עדכון לקוח בהגשה ובצפי לפי ר\"ז", desc: "עדכון הלקוח על מצב ההגשה וציר הזמן הצפוי לפי רישוי זמין" },
-  { name: "טיפול בהערות ועדה", desc: "קבלת הערות הוועדה, תיקון תכניות ומענה לכל דרישה" },
-  { name: "השלמות מול הלקוח", desc: "עדכון הלקוח, אישורים נוספים ומסמכים משלימים אם נדרשו" },
-  { name: "קבלת החלטת ועדה: מהנדס חישובים סטטיים", desc: "קבלת החלטת הוועדה ותיאום מהנדס לחישובים סטטיים" },
-  { name: "תשלום שלב ג' - החלטת ועדה", desc: "גביית תשלום שלב ג' לאחר קבלת החלטת הוועדה" },
-  { name: "אישור סופי", desc: "קבלת אישור סופי מהוועדה המקומית לפני הפקת ההיתר" },
-  { name: "רמ\"י: מסמכים לחתימת לקוח ועו\"ד", desc: "הכנת מסמכי רמ\"י לחתימת הלקוח ועורך הדין" },
-  { name: "רמ\"י: שידור מסמכים לרמ\"י", desc: "שידור המסמכים החתומים לרשות מקרקעי ישראל" },
-  { name: "הפקת היתר", desc: "תשלום אגרות, היטל השבחה וקבלת ההיתר הרשמי" },
-  { name: "בקרת תכן: יועצים, ה.מחיר ואישורי לקוח", desc: "ביצוע בקרת תכן עם כלל היועצים, בדיקת הצעת מחיר ואישורי הלקוח" },
-  { name: "אישור בקרת תכן", desc: "קבלת אישור סופי לבקרת התכן" },
-  { name: "שמאי וערבות בנקאית", desc: "הכנת שמאות ועמידה בדרישות ערבות בנקאית" },
-  { name: "אגרת בנייה והיטל השבחה", desc: "תשלום אגרת הבנייה והיטל ההשבחה" },
-  { name: "תשלום ד' - גמר תשלום", desc: "גביית תשלום סופי וסגירת חשבון" },
-  { name: "סגירת תיק", desc: "מסירת ההיתר ללקוח, ארכוב מסמכים וסגירת התיק" },
-];
+// ========== DEFAULT TASKS ==========
+// The old list is kept as the permit template (see DOMAINS.permit).
+// ========== PROJECT DOMAINS AND TEMPLATES (v3) ==========
+const VAT_RATE = 18;              // מע"מ באחוזים
+const PAY_OVERDUE_DAYS = 9;       // 7 ימי עסקים לפי ההסכם ≈ 9 ימים קלנדריים
+
+const DOMAINS = {
+  arch: {
+    label: 'תכנון אדריכלי', short: 'אדריכלות', icon: '🏠',
+    types: ['תכנון בית פרטי חדש', 'שיפוץ', 'תוספת בנייה', 'עיצוב פנים'],
+    tasks: [
+      ['פתיחה והסכם', 'פגישת היכרות ואפיון צרכים', 'הבנת צורכי המשפחה, תקציב, לוח זמנים וסגנון. מילוי שאלון אפיון ראשוני'],
+      ['פתיחה והסכם', 'הצעת מחיר והסכם תכנון', 'שליחת הצעה והסכם, חתימת הלקוח וגביית מקדמה'],
+      ['פתיחה והסכם', 'איסוף מסמכים ומידע', 'נסח טאבו, תב"ע, מפת מדידה, תכניות קיימות ותמונות מצב קיים'],
+      ['פתיחה והסכם', 'מדידה / סקר מצב קיים', 'מפת מדידה למגרש, או מדידת המבנה הקיים בשיפוץ'],
+      ['תכנון מוקדם', 'בדיקת זכויות ומגבלות', 'קווי בניין, שטחים מותרים, גובה, הנחיות מרחביות ומגבלות הישוב'],
+      ['תכנון מוקדם', 'פרוגרמה', 'רשימת חללים, שטחים, קשרים בין חללים ודרישות מיוחדות'],
+      ['תכנון מוקדם', 'סקיצות וחלופות תכנון', 'הכנת 2-3 חלופות לתכנון'],
+      ['תכנון מוקדם', 'פגישת הצגת סקיצות', 'הצגה ללקוח וקבלת הערות (סבב תיקונים 1)'],
+      ['תכנון מוקדם', 'אישור סקיצה סופית', 'אישור הלקוח בכתב להמשך תכנון'],
+      ['תכנון מפורט', 'תכנון מפורט: תכניות, חזיתות וחתכים', 'פיתוח הסקיצה המאושרת לתכנון מלא'],
+      ['תכנון מפורט', 'הדמיות / מודל תלת-ממד', 'לפי ההסכם'],
+      ['תכנון מפורט', 'תיאום יועצים', 'קונסטרוקציה, אינסטלציה, חשמל, מיזוג ויועצים נוספים לפי הצורך'],
+      ['תכנון מפורט', 'אישור לקוח לתכנון המפורט', 'סבב תיקונים 2 ואישור לקוח'],
+      ['היתר (לפי הצורך)', 'הכנת בקשה להיתר והגשה ברישוי זמין', 'אם נדרש היתר: גרמושקה, חתימות והגשה'],
+      ['היתר (לפי הצורך)', 'קבלת היתר / אישור תכניות', 'מעקב מול הוועדה עד קבלת ההיתר'],
+      ['תכניות עבודה', 'תכניות עבודה אדריכליות', 'קומות, חתכים, פרטים ותכנית פתחים לביצוע'],
+      ['תכניות עבודה', 'שאלוני אפיון לביצוע', 'חשמל ותאורה, חלונות, ריצוף, נגרות וכלים סניטריים'],
+      ['תכניות עבודה', 'מפרט, רשימות חומרים וגמרים', 'טבלת פתחים, חומרים, גמרים וכמויות עיקריות'],
+      ['תכניות עבודה', 'תיאום סופי עם יועצים', 'בדיקה שכל תכניות היועצים מתואמות'],
+      ['תכניות עבודה', 'מסירת סט תכניות לביצוע', 'מסירה מסודרת ללקוח ולקבלן'],
+      ['ליווי ביצוע', 'סיוע בבחירת קבלן', 'השוואת הצעות מחיר והמלצה'],
+      ['ליווי ביצוע', 'פיקוח עליון וביקורי אתר', 'לפי ההסכם'],
+      ['ליווי ביצוע', 'סגירת פרויקט וארכוב', 'מסירה, ארכוב קבצים וסגירת תיק'],
+    ],
+    payments: [
+      ['חתימת הסכם', 30, 'הצעת מחיר והסכם תכנון'],
+      ['אישור סקיצה סופית', 25, 'אישור סקיצה סופית'],
+      ['אישור תכנון מפורט', 25, 'אישור לקוח לתכנון המפורט'],
+      ['מסירת תכניות לביצוע', 20, 'מסירת סט תכניות לביצוע'],
+    ],
+  },
+  permit: {
+    label: 'הסדרה והיתר בנייה', short: 'היתרים', icon: '📋',
+    types: ['הסדרה והיתר בנייה', 'היתר לבית חדש', 'תוספת בנייה – היתר', 'הכשרת חריגות'],
+    tasks: [
+      ['פתיחת תיק', 'פתיחת תיק וקליטת לקוח', 'רישום פרטי הלקוח, הסכם שכר טרחה וגביית מקדמה'],
+      ['פתיחת תיק', 'איסוף מסמכים מהלקוח', 'נסח טאבו, תכניות קיימות, תצ"א, אסמכתאות בעלות ומסמכים נלווים'],
+      ['פתיחת תיק', 'בדיקת זכויות ותב"ע', 'תכנית בניין עיר, זכויות הבנייה, מגבלות ותנאים מיוחדים'],
+      ['פתיחת תיק', 'מדידה / מפה מצבית', 'הזמנת מודד וקבלת מפה מצבית מעודכנת'],
+      ['פתיחת תיק', 'בקשה לתיק מידע ברישוי זמין', 'הגשת בקשה לתיק מידע וקבלת דרישות הוועדה'],
+      ['תכנון', 'סקיצה ראשונית', 'סקיצה לפי צורכי הלקוח והזכויות'],
+      ['תכנון', 'אישור לקוח לסקיצה', 'הצגת הסקיצה, הערות ואישור להמשך'],
+      ['תכנון', 'הכנת גרמושקה', 'תכנית מגרש, קומות, חזיתות, חתכים וטבלת שטחים'],
+      ['תכנון', 'תכנון ממ"ד / פטור פקע"ר', 'תכנון ממ"ד והעברה למהנדס, או פטור פקע"ר לממ"ד קיים'],
+      ['תכנון', 'תיאום יועצים', 'קונסטרוקציה, ביוב, חשמל, בטיחות אש וכל יועץ נדרש'],
+      ['תכנון', 'הדפסת גרמושקה והחתמות', 'חתימת לקוח, ישוב/אגודה ומועצה'],
+      ['תכנון', 'סריקת גרמושקה חתומה', 'סריקה דיגיטלית אחרי החתימות'],
+      ['תכנון', 'משרד החקלאות: אגרה, מסמכים ושידור', 'אם נדרש: תשלום אגרה והגשה מקוונת'],
+      ['הגשה וועדה', 'פתיחת בקשה ברישוי זמין', 'הגשת הבקשה להיתר במערכת רישוי זמין'],
+      ['הגשה וועדה', 'עדכון לקוח בהגשה ובצפי', 'עדכון הלקוח על ההגשה ועל לוח הזמנים הצפוי'],
+      ['הגשה וועדה', 'טיפול בהערות בקרה מרחבית / ועדה', 'תיקון תכניות ומענה לדרישות'],
+      ['הגשה וועדה', 'השלמות מול הלקוח', 'אישורים ומסמכים משלימים'],
+      ['הגשה וועדה', 'קבלת החלטת ועדה', 'קבלת ההחלטה ורשימת התנאים להיתר'],
+      ['תנאים להיתר', 'מהנדס: חישובים סטטיים', 'תיאום וקבלת חישובים סטטיים'],
+      ['תנאים להיתר', 'רמ"י: מסמכים לחתימת לקוח ועו"ד', 'הכנת מסמכים לחתימה'],
+      ['תנאים להיתר', 'רמ"י: שידור מסמכים', 'שידור המסמכים החתומים לרמ"י'],
+      ['תנאים להיתר', 'בקרת תכן: יועצים ואישורי לקוח', 'בקרת תכן עם כל היועצים, הצעת מחיר ואישורי לקוח'],
+      ['תנאים להיתר', 'אישור בקרת תכן', 'קבלת אישור בקרת התכן'],
+      ['תנאים להיתר', 'שמאי וערבות בנקאית', 'שמאות ועמידה בדרישת ערבות, אם נדרש'],
+      ['תנאים להיתר', 'אגרות בנייה והיטל השבחה', 'תשלום אגרות והיטלים על ידי הלקוח'],
+      ['היתר', 'הפקת היתר', 'הפקת ההיתר במערכת'],
+      ['היתר', 'מסירת היתר ללקוח וסגירת תיק', 'מסירת ההיתר, ארכוב מסמכים וסגירה'],
+    ],
+    payments: [
+      // [שם, אחוז, משימה מקושרת (חלופות מופרדות ב-|), 'start' = בתחילת המשימה במקום בסיומה]
+      ['במעמד החתימה', 30, 'פתיחת תיק וקליטת לקוח'],
+      ['סיום הכנת הגרמושקה', 30, 'הכנת גרמושקה'],
+      ['הגעה לשלב בקרת תכן', 30, 'בקרת תכן: יועצים ואישורי לקוח|בקרת תכן: יועצים, ה.מחיר ואישורי לקוח', 'start'],
+      ['אישור הבקשה לקבלת היתר בנייה', 10, 'הפקת היתר'],
+    ],
+  },
+  neigh: {
+    label: 'שכונות חדשות בישובים', short: 'שכונות', icon: '🏘',
+    types: ['שכונה חדשה', 'הרחבת ישוב', 'מבני ציבור ופיתוח'],
+    tasks: [
+      ['ייזום והתקשרות', 'פגישת פתיחה עם המזמין והישוב', 'מועצה, ישוב, החטיבה להתיישבות או חברה מנהלת: מטרות, היקף ולוח זמנים'],
+      ['ייזום והתקשרות', 'הגדרת היקף ופרוגרמה', 'מספר יחידות, מבני ציבור, תשתיות ותקציב'],
+      ['ייזום והתקשרות', 'הסכם / הזמנת עבודה', 'חתימה על הסכם או קבלת הזמנת עבודה'],
+      ['איסוף נתונים', 'תב"ע והוראות תכנית', 'תכנית בתוקף, הוראות, נספחים ומגבלות'],
+      ['איסוף נתונים', 'מדידה טופוגרפית ומצבית', 'הזמנת מדידה וקבלת קבצי DWG'],
+      ['איסוף נתונים', 'מיפוי תשתיות קיימות', 'מים, ביוב, ניקוז, חשמל, תקשורת ונקודות חיבור'],
+      ['איסוף נתונים', 'סקר קרקע ונוף', 'יועץ קרקע, עצים לשימור ומגבלות שטח'],
+      ['תכנון', 'תכנית בינוי ופיתוח – חלופות', 'חלוקת מגרשים, דרכים, שצ"פ ומבני ציבור'],
+      ['תכנון', 'הצגה לישוב ולמזמין', 'הצגת החלופות וקבלת הערות'],
+      ['תכנון', 'אישור חלופה נבחרת', 'אישור המזמין בכתב'],
+      ['תכנון', 'מינוי ותיאום יועצים', 'כבישים ותנועה, מים וביוב, ניקוז, חשמל, תקשורת, נוף וקונסטרוקציה'],
+      ['תכנון', 'תכנון מפורט תשתיות ופיתוח', 'תכניות לביצוע של כל היועצים'],
+      ['תכנון', 'תיאום מערכות', 'בדיקת התנגשויות ותיאום בין כל המערכות'],
+      ['אישורים', 'אישור תכנית פיתוח בוועדה', 'הגשה ואישור תכנית הפיתוח'],
+      ['אישורים', 'אישורי גורמים', 'חברת החשמל, תאגיד מים, משרד הבריאות, כבאות, משרד התחבורה לפי הצורך'],
+      ['מכרז', 'כתב כמויות ואומדן', 'כתב כמויות מפורט ואומדן עלויות'],
+      ['מכרז', 'מסמכי מכרז ומפרטים', 'מפרט טכני, תנאים מיוחדים ותכניות למכרז'],
+      ['מכרז', 'ליווי מכרז ובחירת קבלן', 'סיור קבלנים, שאלות הבהרה, בדיקת הצעות והמלצה'],
+      ['ביצוע', 'פגישת התנעה עם הקבלן', 'לוח זמנים, אחריות ונהלי עבודה'],
+      ['ביצוע', 'פיקוח עליון וסיורי אתר', 'סיורים שוטפים, יומן ופרוטוקולים'],
+      ['ביצוע', 'בדיקת חשבונות קבלן', 'בדיקת כמויות ואישור חשבונות חלקיים'],
+      ['ביצוע', 'מסירה ותכניות עדות (AS MADE)', 'מסירה למזמין, תכניות עדות וסגירת פרויקט'],
+    ],
+    payments: [
+      ['חתימת הסכם', 15, 'הסכם / הזמנת עבודה'],
+      ['אישור חלופה נבחרת', 20, 'אישור חלופה נבחרת'],
+      ['תכנון מפורט ותיאום', 25, 'תיאום מערכות'],
+      ['מסמכי מכרז', 20, 'מסמכי מכרז ומפרטים'],
+      ['מסירה וסגירה', 20, 'מסירה ותכניות עדות (AS MADE)'],
+    ],
+  },
+};
+
+function domainOf(c) {
+  if (c.domain && DOMAINS[c.domain]) return c.domain;
+  const t = String(c.type || '');
+  if (/שכונ|ישוב|ציבור/.test(t)) return 'neigh';
+  if (/היתר|הסדרה|חריגות/.test(t)) return 'permit';
+  if ((c.tasks || []).some(x => /גרמושקה|רישוי זמין/.test(x.name || ''))) return 'permit';
+  return 'arch';
+}
+
+function newTid() { return 't' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+function ensureTaskIds(c) { (c.tasks || []).forEach(t => { if (!t.tid) t.tid = newTid(); }); }
+
+function tasksFromTemplate(domain, ct = 0) {
+  return DOMAINS[domain].tasks.map(([phase, name, desc], i) => ({
+    tid: newTid(), phase, name, desc,
+    status: i < ct ? 'done' : i === ct ? 'active' : 'waiting',
+    note: '', completedDate: i < ct ? 'הושלם' : null,
+    attachments: [], custom: false, due: '', owner: '',
+  }));
+}
+
+function paymentsFromTemplate(c) {
+  ensureTaskIds(c);
+  const dom = DOMAINS[domainOf(c)];
+  return dom.payments.map(([name, pct, triggerNames, on]) => {
+    const names = triggerNames.split('|');
+    const t = c.tasks.find(x => names.includes(x.name));
+    return { pid: newTid(), name, pct, amount: null, trigger: t ? t.tid : '', triggerOn: on === 'start' ? 'start' : 'done', dueDate: '',
+             requestedAt: '', paidAt: '', paidAmount: null, method: '', invoiceNo: '', note: '' };
+  });
+}
+
+// Keeps the old rule: the first task that is not done is the current one (active or blocked).
+function normalizeTasks(c) {
+  const first = c.tasks.findIndex(t => t.status !== 'done');
+  c.tasks.forEach((t, i) => {
+    if (t.status === 'done') return;
+    if (i === first) { if (t.status !== 'blocked') t.status = 'active'; }
+    else t.status = 'waiting';
+  });
+}
 
 // ========== STATE ==========
 let clients = [];
@@ -668,6 +1026,16 @@ let currentFilter = 'all';
 let currentPage = 'overview';
 let previousPage = 'overview';
 let editingClientId = null;
+let searchQuery = '';
+let sortMode = 'none';
+
+// ---- sync state (v2) ----
+let loadOk = false;                 // true only after a successful read from the cloud
+const dirty = new Map();            // clientId -> change counter (local changes not yet in the cloud)
+const deleted = new Map();          // clientId -> change counter (local deletions not yet in the cloud)
+let fullReplacePending = false;     // backup import: replace everything, no merge
+let saveChain = Promise.resolve();
+let queuedSave = null;
 
 function chunkDocRef(index) {
   return doc(db, "archflow", CHUNK_PREFIX + String(index).padStart(4, "0"));
@@ -679,50 +1047,160 @@ function splitIntoChunks(text, size = CHUNK_SIZE) {
   return chunks;
 }
 
-async function readChunkedClients(manifest) {
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+// Reads all chunks and checks that every chunk belongs to the same version as the manifest.
+// A mismatch means another user is saving right now: wait and read again.
+async function readChunkedClients(manifest, attempt = 0) {
   const count = Number(manifest.chunkCount || 0);
   if (!count) return [];
   const snaps = await Promise.all(
     Array.from({ length: count }, (_, i) => getDoc(chunkDocRef(i)))
   );
+  let mismatch = false;
   const parts = snaps.map((snap, i) => {
-    if (!snap.exists()) throw new Error("חסר חלק נתונים מספר " + (i + 1));
-    return snap.data().data || "";
+    if (!snap.exists()) { mismatch = true; return ""; }
+    const d = snap.data();
+    if (manifest.version && d.version && d.version !== manifest.version) mismatch = true;
+    return d.data || "";
   });
+  if (mismatch) {
+    if (attempt < 4) {
+      await sleep(700 * (attempt + 1));
+      const fresh = await getDoc(DATA_DOC);
+      if (!fresh.exists()) throw new Error("מסמך הנתונים בענן חסר");
+      return readChunkedClients(fresh.data(), attempt + 1);
+    }
+    throw new Error("חלקי הנתונים בענן אינם תואמים. נסה לרענן את הדף.");
+  }
   const parsed = JSON.parse(parts.join(""));
   if (!Array.isArray(parsed)) throw new Error("מבנה הנתונים בענן אינו מערך לקוחות");
   return parsed;
 }
 
-async function save() {
-  const previousManifest = await getDoc(DATA_DOC).catch(() => null);
-  const oldChunkCount = previousManifest?.exists() ? Number(previousManifest.data().chunkCount || 0) : 0;
-  const serialized = JSON.stringify(clients);
-  const chunks = splitIntoChunks(serialized);
-  const version = Date.now().toString() + "-" + Math.random().toString(36).slice(2);
+async function readCloudClients(manifestData) {
+  if (!manifestData) return [];
+  if (manifestData.format === "chunked-json-v1") return readChunkedClients(manifestData);
+  if (Array.isArray(manifestData.clients)) return manifestData.clients;
+  return [];
+}
 
+// ---- change tracking ----
+function bump(map, id) { id = String(id); map.set(id, (map.get(id) || 0) + 1); }
+function touch(c) {
+  c.lastUpdate = 'היום';                       // kept for compatibility with the old version
+  c.lastUpdateAt = new Date().toISOString();
+  bump(dirty, c.id);
+}
+function markDeleted(id) { bump(deleted, id); dirty.delete(String(id)); }
+function hasPendingChanges() { return dirty.size > 0 || deleted.size > 0 || fullReplacePending; }
+
+// Merge on client level: the cloud version wins, except for clients that this user changed or deleted.
+function mergeClients(remote, local) {
+  const localMap = new Map(local.map(c => [String(c.id), c]));
+  const seen = new Set();
+  const out = [];
+  remote.forEach(rc => {
+    const id = String(rc.id);
+    seen.add(id);
+    if (deleted.has(id)) return;
+    out.push(dirty.has(id) && localMap.has(id) ? localMap.get(id) : rc);
+  });
+  const added = local.filter(c => dirty.has(String(c.id)) && !seen.has(String(c.id)));
+  return [...added, ...out];
+}
+
+// ---- save status UI ----
+function setSaveStatus(state, text) {
+  const el = document.getElementById('save-status');
+  if (!el) return;
+  const labels = { saving: 'שומר…', saved: '✓ נשמר', error: '⚠ שגיאת שמירה', offline: '⚠ לא מחובר' };
+  el.className = 'save-status ' + state;
+  el.textContent = text || labels[state] || '';
+  document.getElementById('offline-banner')?.classList.toggle('hidden', loadOk);
+}
+
+let toastTimer = null;
+function toast(msg, isErr = false, ms = 3500) {
+  document.querySelectorAll('.toast').forEach(t => t.remove());
+  const t = document.createElement('div');
+  t.className = 'toast' + (isErr ? ' err' : '');
+  t.textContent = msg;
+  document.body.appendChild(t);
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.remove(), ms);
+}
+
+function localBackup(serialized) {
+  try { localStorage.setItem("archflow-backup", serialized || JSON.stringify(clients)); } catch (_) {}
+}
+
+// ---- save queue: one save at a time, consecutive requests are combined ----
+function save() {
+  setSaveStatus('saving');
+  if (queuedSave) return queuedSave;
+  const p = saveChain.then(() => { queuedSave = null; return doSave(); });
+  queuedSave = p;
+  saveChain = p.catch(() => false);
+  return p;
+}
+
+async function doSave(attempt = 0) {
+  if (!loadOk) {
+    localBackup();
+    setSaveStatus('offline');
+    return false;
+  }
+  isSaving = true;
+  // Capture which changes this save covers.
+  const dirtySnap = new Map(dirty);
+  const deletedSnap = new Map(deleted);
+  const replaceAll = fullReplacePending;
   try {
-    isSaving = true;
+    const baseVersion = lastLoadedVersion;
+    const manifestSnap = await getDoc(DATA_DOC);
+    const m = manifestSnap.exists() ? manifestSnap.data() : null;
+    const oldChunkCount = m && m.format === "chunked-json-v1" ? Number(m.chunkCount || 0) : 0;
 
-    // Write chunks first, then publish the manifest last.
-    await Promise.all(chunks.map((part, index) =>
-      setDoc(chunkDocRef(index), {
-        format: "archflow-chunk-v1",
-        index,
-        version,
-        data: part
-      })
-    ));
+    // Another user saved since we loaded: merge their data with our changes.
+    if (!replaceAll && m && m.version && m.version !== baseVersion) {
+      const remote = await readCloudClients(m);
+      clients = mergeClients(remote, clients);
+    }
 
-    await setDoc(DATA_DOC, {
+    const serialized = JSON.stringify(clients);
+    const chunks = splitIntoChunks(serialized);
+    const version = Date.now().toString() + "-" + Math.random().toString(36).slice(2);
+    const expectedVersion = m ? (m.version || null) : null;
+    const manifest = {
       format: "chunked-json-v1",
       chunkCount: chunks.length,
       clientCount: clients.length,
       version,
       updatedAt: new Date().toISOString()
-    });
+    };
 
-    // Remove chunks left over from an older, larger backup.
+    let atomic = true;
+    try {
+      // Atomic write: all chunks and the manifest together, only if nobody saved in between.
+      await runTransaction(db, async (tx) => {
+        const cur = await tx.get(DATA_DOC);
+        const curVersion = cur.exists() ? (cur.data().version || null) : null;
+        if (curVersion !== expectedVersion) throw new Error("ARCHFLOW_CONFLICT");
+        chunks.forEach((part, index) => tx.set(chunkDocRef(index), { format: "archflow-chunk-v1", index, version, data: part }));
+        tx.set(DATA_DOC, manifest);
+      });
+    } catch (e) {
+      if (String(e && e.message).includes("ARCHFLOW_CONFLICT")) throw e;
+      // Very large data (over the transaction size limit): fall back to the old sequential write.
+      console.warn("כתיבה אטומית נכשלה, עובר לכתיבה רגילה:", e);
+      atomic = false;
+      await Promise.all(chunks.map((part, index) =>
+        setDoc(chunkDocRef(index), { format: "archflow-chunk-v1", index, version, data: part })
+      ));
+      await setDoc(DATA_DOC, manifest);
+    }
+
     if (oldChunkCount > chunks.length) {
       await Promise.all(
         Array.from({ length: oldChunkCount - chunks.length }, (_, offset) =>
@@ -732,12 +1210,26 @@ async function save() {
     }
 
     lastLoadedVersion = version;
-    try { localStorage.setItem("archflow-backup", serialized); } catch (_) {}
+    // Clear only the changes that this save covered.
+    dirtySnap.forEach((n, id) => { if (dirty.get(id) === n) dirty.delete(id); });
+    deletedSnap.forEach((n, id) => { if (deleted.get(id) === n) deleted.delete(id); });
+    if (replaceAll) fullReplacePending = false;
+    localBackup(serialized);
+    setSaveStatus('saved');
+    if (!atomic) console.info("נשמר בכתיבה לא אטומית (נתונים גדולים).");
+    rerenderAll();
     return true;
-  } catch(e) {
+  } catch (e) {
+    if (String(e && e.message).includes("ARCHFLOW_CONFLICT") && attempt < 3) {
+      // Someone saved during our save: reload their version and merge again.
+      lastLoadedVersion = "__conflict__";
+      isSaving = false;
+      return doSave(attempt + 1);
+    }
     console.error("שגיאת שמירה:", e);
-    try { localStorage.setItem("archflow-backup", serialized); } catch(_) {}
-    alert("השמירה לענן נכשלה. הנתונים נשמרו רק כגיבוי מקומי.\n\n" + (e.message || e));
+    localBackup();
+    setSaveStatus('error');
+    toast("השמירה לענן נכשלה. הנתונים נשמרו כגיבוי מקומי. " + (e.message || e), true, 7000);
     return false;
   } finally {
     isSaving = false;
@@ -750,84 +1242,97 @@ async function applyCloudSnapshot(snap) {
 
   if (data.format === "chunked-json-v1") {
     if (data.version && data.version === lastLoadedVersion) return true;
-    clients = await readChunkedClients(data);
+    const remote = await readChunkedClients(data);
+    clients = hasPendingChanges() ? mergeClients(remote, clients) : remote;
     lastLoadedVersion = data.version || null;
     return true;
   }
 
   // Backward compatibility with the old single-document array structure.
   if (Array.isArray(data.clients)) {
-    clients = data.clients;
+    clients = hasPendingChanges() ? mergeClients(data.clients, clients) : data.clients;
     return true;
   }
 
   return false;
 }
 
+function rerenderAll() {
+  render();
+  const c = getClient();
+  if (c && currentPage === "detail") {
+    fillDetailHeader(c);
+    renderPipeline(c);
+    updateDetailProgress(c);
+  } else if (currentPage === "detail" && !c) {
+    showPage('overview');
+  }
+}
+
 async function load() {
   try {
     const snap = await getDoc(DATA_DOC);
     const loaded = await applyCloudSnapshot(snap);
+    loadOk = true;
 
     if (!loaded) {
+      if (snap.exists()) throw new Error("פורמט נתונים לא מוכר בענן");
+      // The cloud is empty (first run only).
       const local = localStorage.getItem("archflow-backup");
-      if (local) {
-        clients = JSON.parse(local);
-        await save();
-      } else {
-        seedData();
-        await save();
-      }
+      if (local) clients = JSON.parse(local); else seedData();
+      fullReplacePending = true;
+      await save();
     }
+    setSaveStatus('saved', '✓ מחובר');
   } catch(e) {
+    // Do NOT create demo data and do NOT write to the cloud: show the local copy only.
     console.error("שגיאת טעינה:", e);
+    loadOk = false;
     try {
       const d = localStorage.getItem("archflow-backup");
-      if (d) clients = JSON.parse(d); else seedData();
-    } catch(_) {
-      seedData();
-    }
+      clients = d ? JSON.parse(d) : [];
+    } catch(_) { clients = []; }
+    setSaveStatus('offline');
   }
 
   render();
 
   // Realtime sync: manifest changes trigger loading all JSON chunks.
   onSnapshot(DATA_DOC, async (snap) => {
-    if (isSaving) return;
+    if (isSaving || queuedSave) return;      // the running save merges remote changes itself
     try {
+      const wasOffline = !loadOk;
       const changed = await applyCloudSnapshot(snap);
-      if (!changed) return;
-      render();
-      const c = getClient();
-      if (c && currentPage === "detail") {
-        renderPipeline(c);
-        updateDetailProgress(c);
+      if (wasOffline) {
+        loadOk = true;
+        setSaveStatus('saved', '✓ מחובר');
+        if (hasPendingChanges()) save();
       }
+      if (!changed) return;
+      rerenderAll();
     } catch (e) {
       console.error("שגיאת סנכרון בזמן אמת:", e);
     }
   }, (error) => {
     console.error("שגיאת האזנה ל-Firebase:", error);
+    if (!loadOk) setSaveStatus('offline');
   });
 }
 
 function makeId() { return Date.now() + Math.random(); }
 
 function createClient(data) {
-  const ct = data.currentTask || 0;
-  const tasks = DEFAULT_TASKS.map((t, i) => ({
-    name: t.name, desc: t.desc,
-    status: i < ct ? 'done' : i === ct ? 'active' : 'waiting',
-    note: '', completedDate: i < ct ? 'הושלם' : null,
-    attachments: [], custom: false,
-  }));
-  return {
+  const domain = data.domain && DOMAINS[data.domain] ? data.domain : 'permit';
+  const c = {
     id: makeId(), name: data.name, address: data.address || '',
-    type: data.type || 'הסדרה והיתר בנייה', priority: data.priority || 'low',
+    domain, type: data.type || DOMAINS[domain].types[0], priority: data.priority || 'low',
     phone: data.phone || '', notes: data.notes || '',
-    tasks, lastUpdate: data.lastUpdate || 'היום', archived: false,
+    tasks: tasksFromTemplate(domain, data.currentTask || 0), lastUpdate: data.lastUpdate || 'היום', archived: false,
     taskStartDate: new Date().toISOString(),
+    feeTotal: data.feeTotal || null, vatRate: VAT_RATE, payments: [],
   };
+  if (c.feeTotal) c.payments = paymentsFromTemplate(c);
+  return c;
 }
 
 function seedData() {
@@ -854,6 +1359,35 @@ function fileIcon(name) {
   return '📎';
 }
 
+function daysInTask(c) {
+  if (!c.taskStartDate) return 0;
+  return Math.floor((Date.now() - new Date(c.taskStartDate).getTime()) / 86400000);
+}
+function isStale(c) { return getActive(c) >= 0 && daysInTask(c) >= 14; }
+function progressPct(c) { return c.tasks.length ? Math.round(c.tasks.filter(t => t.status === 'done').length / c.tasks.length * 100) : 0; }
+
+function fmtDate(iso) {
+  const d = new Date(iso);
+  if (isNaN(d)) return '';
+  return d.toLocaleDateString('he-IL', { day: '2-digit', month: '2-digit', year: 'numeric' });
+}
+function relTime(iso) {
+  const d = new Date(iso);
+  if (isNaN(d)) return '';
+  const days = Math.floor((new Date().setHours(0,0,0,0) - new Date(d).setHours(0,0,0,0)) / 86400000);
+  if (days <= 0) return 'היום';
+  if (days === 1) return 'אתמול';
+  if (days < 7) return 'לפני ' + days + ' ימים';
+  return fmtDate(iso);
+}
+function lastUpdateText(c) { return c.lastUpdateAt ? relTime(c.lastUpdateAt) : (c.lastUpdate || ''); }
+
+function matchesSearch(c) {
+  if (!searchQuery) return true;
+  const q = searchQuery.toLowerCase();
+  return [c.name, c.address, c.phone, c.notes, c.type].some(v => String(v || '').toLowerCase().includes(q));
+}
+
 function daysBadge(c) {
   if (!c.taskStartDate) return '';
   const days = Math.floor((Date.now() - new Date(c.taskStartDate).getTime()) / 86400000);
@@ -862,33 +1396,446 @@ function daysBadge(c) {
   return '<span class="days-badge ' + cls + '">⏱ ' + txt + '</span>';
 }
 
+// ========== PAYMENTS (v3) ==========
+const ils = n => '₪' + Math.round(Number(n) || 0).toLocaleString('he-IL');
+const todayISO = () => new Date().toISOString().slice(0, 10);
+function daysSince(d) { if (!d) return 0; return Math.floor((new Date(todayISO()) - new Date(String(d).slice(0, 10))) / 86400000); }
+function vatOf(c) { return c.vatRate != null ? Number(c.vatRate) : VAT_RATE; }
+
+function payAmount(c, p) {            // before VAT
+  if (p.amount != null && p.amount !== '') return Number(p.amount);
+  return Math.round((Number(c.feeTotal) || 0) * (Number(p.pct) || 0) / 100);
+}
+function payGross(c, p) { return Math.round(payAmount(c, p) * (1 + vatOf(c) / 100)); }
+function payTriggerTask(c, p) { return p.trigger ? (c.tasks || []).find(t => t.tid === p.trigger) : null; }
+// 'done' = התשלום מגיע בסיום המשימה; 'start' = התשלום מגיע כשמגיעים למשימה (היא נעשית פעילה)
+function payTriggered(c, p) {
+  const t = payTriggerTask(c, p);
+  if (!t) return false;
+  if (t.status === 'done') return true;
+  return p.triggerOn === 'start' && (t.status === 'active' || t.status === 'blocked');
+}
+
+// State is derived only from the dates: no separate status field to get out of sync.
+function payState(c, p) {
+  if (p.paidAt) return p.invoiceNo ? 'closed' : 'invoice';
+  if (p.requestedAt) return daysSince(p.requestedAt) > PAY_OVERDUE_DAYS ? 'overdue' : 'requested';
+  if (payTriggered(c, p) || (p.dueDate && p.dueDate <= todayISO())) return 'due';
+  return 'future';
+}
+const PAY_LABEL = {
+  closed: '✓ שולם וחשבונית הופקה', invoice: '🧾 שולם – חסרה חשבונית', overdue: '⏰ דרישה באיחור',
+  requested: '📨 נשלחה דרישה', due: '💰 לבקש תשלום', future: 'עתידי',
+};
+function payBadge(c, p) {
+  const st = payState(c, p);
+  let txt = PAY_LABEL[st];
+  if (st === 'overdue' || st === 'requested') txt += ' · ' + daysSince(p.requestedAt) + ' ימים';
+  return '<span class="pay-state ps-' + st + '">' + txt + '</span>';
+}
+function isActionable(st) { return st === 'due' || st === 'overdue' || st === 'invoice' || st === 'requested'; }
+
+function clientMoney(c) {
+  const ps = c.payments || [];
+  let received = 0, open = 0, overdue = 0, missingInv = 0, due = 0;
+  ps.forEach(p => {
+    const st = payState(c, p);
+    if (p.paidAt) received += Number(p.paidAmount) || payGross(c, p);
+    if (st === 'due' || st === 'requested' || st === 'overdue') open += payGross(c, p);
+    if (st === 'overdue') overdue++;
+    if (st === 'due') due++;
+    if (st === 'invoice') missingInv++;
+  });
+  return { received, open, overdue, missingInv, due, feeGross: Math.round((Number(c.feeTotal) || 0) * (1 + vatOf(c) / 100)) };
+}
+
+function phoneIntl(phone) {
+  let d = String(phone || '').replace(/[^0-9]/g, '');
+  if (d.startsWith('0')) d = '972' + d.slice(1);
+  return d;
+}
+function waLink(c, p) {
+  const txt = 'שלום ' + c.name + ',\nבהתאם להסכם, הושלם השלב "' + p.name + '".\n' +
+    'מצורפת דרישת תשלום על סך ' + ils(payGross(c, p)) + ' (כולל מע"מ).\n' +
+    'נבקש להסדיר את התשלום תוך 7 ימי עסקים.\nתודה!';
+  const ph = phoneIntl(c.phone);
+  return 'https://wa.me/' + (ph || '') + '?text=' + encodeURIComponent(txt);
+}
+function gcalLink(title, dateISO, details) {
+  const d = dateISO.replace(/-/g, '');
+  const next = new Date(dateISO); next.setDate(next.getDate() + 1);
+  const d2 = next.toISOString().slice(0, 10).replace(/-/g, '');
+  return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(title) +
+    '&dates=' + d + '/' + d2 + '&details=' + encodeURIComponent(details || '');
+}
+function addDays(iso, n) { const d = new Date(iso); d.setDate(d.getDate() + n); return d.toISOString().slice(0, 10); }
+
+function renderPayPanel(c) {
+  const el = document.getElementById('pay-panel');
+  if (!el) return;
+  const ps = c.payments || [];
+  const m = clientMoney(c);
+  const pctSum = ps.reduce((s, p) => s + (Number(p.pct) || 0), 0);
+  const rows = ps.map((p, i) => {
+    const st = payState(c, p);
+    const t = payTriggerTask(c, p);
+    const actions = [];
+    if (st === 'due' || st === 'future') actions.push(`<button class="btn-sm" onclick="payQuick(${i},'request')">📨 נשלחה דרישה</button>`);
+    if (st === 'due' || st === 'requested' || st === 'overdue') {
+      actions.push(`<a class="btn-sm" href="${esc(waLink(c, p))}" target="_blank" rel="noopener">📲 וואטסאפ</a>`);
+      actions.push(`<button class="btn-sm" onclick="payQuick(${i},'paid')">💵 התקבל תשלום</button>`);
+    }
+    if (st === 'requested' || st === 'overdue') actions.push(`<a class="btn-sm" target="_blank" rel="noopener" href="${esc(gcalLink('מעקב תשלום: ' + c.name + ' – ' + p.name, addDays(p.requestedAt, PAY_OVERDUE_DAYS), 'לבדוק אם התקבל תשלום ' + ils(payGross(c, p))))}">📅 תזכורת ביומן</a>`);
+    if (st === 'invoice') actions.push(`<button class="btn-sm" onclick="payQuick(${i},'invoice')">🧾 רשום חשבונית</button>`);
+    actions.push(`<button class="btn-sm" onclick="openPayModal(${i})">✒️ ערוך</button>`);
+    const paidInfo = p.paidAt ? `<div class="pay-sub">התקבל ${fmtDate(p.paidAt)} · ${ils(p.paidAmount || payGross(c, p))}${p.method ? ' · ' + esc(p.method) : ''}${p.invoiceNo ? ' · חשבונית ' + esc(p.invoiceNo) : ''}</div>` : '';
+    const shortfall = p.paidAt && p.paidAmount && Number(p.paidAmount) < payGross(c, p) - 1 ? `<div class="pay-sub" style="color:var(--red)">חסר ${ils(payGross(c, p) - Number(p.paidAmount))}</div>` : '';
+    return `<div class="pay-row">
+      <div><div class="pay-name">${esc(p.name)} <span class="pay-pct">${Number(p.pct) || 0}%</span></div>
+        <div class="pay-sub">${t ? (p.triggerOn === 'start' ? 'מגיע בתחילת: ' : 'מגיע בסיום: ') + esc(t.name) : (p.dueDate ? 'מועד: ' + fmtDate(p.dueDate) : 'ללא שיוך למשימה')}${p.requestedAt ? ' · דרישה: ' + fmtDate(p.requestedAt) : ''}</div>
+        ${paidInfo}${shortfall}${p.note ? '<div class="pay-sub">📝 ' + esc(p.note) + '</div>' : ''}</div>
+      <div class="pay-amt">${ils(payAmount(c, p))}<div class="pay-sub">${ils(payGross(c, p))} כולל מע"מ</div></div>
+      <div>${payBadge(c, p)}</div>
+      <div class="pay-actions">${actions.join('')}</div>
+    </div>`;
+  }).join('');
+
+  el.innerHTML = `<div class="pay-panel">
+    <div class="pay-head">
+      <div class="section-title">💰 שכר טרחה ותשלומים</div>
+      <div class="bar-tools">
+        ${c.feeTotal ? `<span class="pay-total">${ils(c.feeTotal)} + מע"מ = <b>${ils(m.feeGross)}</b></span>` : '<span class="pay-sub">לא הוזן שכר טרחה</span>'}
+        <button class="btn-sm" onclick="openFeeModal()">✏️ שכר טרחה</button>
+        ${ps.length ? '' : '<button class="btn-sm" onclick="createPaymentsFromTemplate()">⚡ צור שלבי תשלום מתבנית</button>'}
+        <button class="btn-sm" onclick="openPayModal(-1)">➕ שלב תשלום</button>
+      </div>
+    </div>
+    ${ps.length ? `<div class="pay-summary">
+        <span>התקבל: <b style="color:var(--green)">${ils(m.received)}</b></span>
+        <span>פתוח לגבייה: <b style="color:var(--accent-text)">${ils(m.open)}</b></span>
+        <span>יתרה עד סוף הפרויקט: <b>${ils(Math.max(0, m.feeGross - m.received))}</b></span>
+        ${pctSum !== 100 ? `<span style="color:var(--red)">⚠ סך האחוזים ${pctSum}% (לא 100%)</span>` : ''}
+      </div>` : ''}
+    ${rows || '<div class="pay-sub" style="padding:8px 0">אין שלבי תשלום. הזן שכר טרחה וצור שלבים מתבנית.</div>'}
+  </div>`;
+}
+
+function openFeeModal() {
+  const c = getClient(); if (!c) return;
+  document.getElementById('fee-total').value = c.feeTotal || '';
+  document.getElementById('fee-vat').value = vatOf(c);
+  document.getElementById('m-fee').classList.remove('hidden');
+  setTimeout(() => document.getElementById('fee-total').focus(), 50);
+}
+function saveFee() {
+  const c = getClient(); if (!c) return;
+  const v = parseFloat(String(document.getElementById('fee-total').value).replace(/[^0-9.]/g, ''));
+  c.feeTotal = isNaN(v) ? null : v;
+  const vat = parseFloat(document.getElementById('fee-vat').value);
+  c.vatRate = isNaN(vat) ? VAT_RATE : vat;
+  if (c.feeTotal && !(c.payments || []).length && confirm('ליצור שלבי תשלום מהתבנית של "' + DOMAINS[domainOf(c)].label + '"?')) {
+    c.payments = paymentsFromTemplate(c);
+  }
+  touch(c); save(); closeModal('m-fee'); renderPayPanel(c); render();
+}
+function createPaymentsFromTemplate() {
+  const c = getClient(); if (!c) return;
+  c.payments = paymentsFromTemplate(c);
+  touch(c); save(); renderPayPanel(c); render();
+  if (!c.feeTotal) openFeeModal();
+}
+
+let payIdx = null;
+function openPayModal(i, mode) {
+  const c = getClient(); if (!c) return;
+  ensureTaskIds(c);
+  payIdx = i;
+  const p = i >= 0 ? c.payments[i] : { name: '', pct: '', amount: null, trigger: '', dueDate: '', requestedAt: '', paidAt: '', paidAmount: null, method: '', invoiceNo: '', note: '' };
+  const sel = document.getElementById('pm-trigger');
+  sel.innerHTML = '<option value="">ללא – לפי תאריך</option>' + c.tasks.map((t, k) => `<option value="${t.tid}">${k + 1}. ${esc(t.name.substring(0, 45))}</option>`).join('');
+  document.getElementById('pm-title').textContent = i >= 0 ? 'שלב תשלום: ' + p.name : 'שלב תשלום חדש';
+  document.getElementById('pm-name').value = p.name || '';
+  document.getElementById('pm-pct').value = p.pct ?? '';
+  document.getElementById('pm-amount').value = p.amount ?? '';
+  document.getElementById('pm-amount').placeholder = c.feeTotal ? 'אוטומטי לפי אחוז' : 'סכום לפני מע"מ';
+  sel.value = p.trigger || '';
+  document.getElementById('pm-on').value = p.triggerOn === 'start' ? 'start' : 'done';
+  document.getElementById('pm-due').value = p.dueDate || '';
+  document.getElementById('pm-req').value = p.requestedAt || (mode === 'request' ? todayISO() : '');
+  document.getElementById('pm-paid').value = p.paidAt || (mode === 'paid' ? todayISO() : '');
+  document.getElementById('pm-paidamt').value = p.paidAmount ?? (mode === 'paid' ? payGross(c, p) : '');
+  document.getElementById('pm-method').value = p.method || '';
+  document.getElementById('pm-inv').value = p.invoiceNo || '';
+  document.getElementById('pm-note').value = p.note || '';
+  document.getElementById('pm-del').classList.toggle('hidden', i < 0);
+  document.getElementById('m-pay').classList.remove('hidden');
+  const focusId = mode === 'paid' ? 'pm-paidamt' : mode === 'invoice' ? 'pm-inv' : 'pm-name';
+  setTimeout(() => document.getElementById(focusId).focus(), 50);
+}
+function savePay() {
+  const c = getClient(); if (!c) return;
+  const name = document.getElementById('pm-name').value.trim();
+  if (!name) { document.getElementById('pm-name').focus(); return; }
+  const num = id => { const v = parseFloat(String(document.getElementById(id).value).replace(/[^0-9.]/g, '')); return isNaN(v) ? null : v; };
+  const p = payIdx >= 0 ? c.payments[payIdx] : { pid: newTid() };
+  Object.assign(p, {
+    name, pct: num('pm-pct') || 0, amount: num('pm-amount'),
+    trigger: document.getElementById('pm-trigger').value,
+    triggerOn: document.getElementById('pm-on').value,
+    dueDate: document.getElementById('pm-due').value,
+    requestedAt: document.getElementById('pm-req').value,
+    paidAt: document.getElementById('pm-paid').value,
+    paidAmount: num('pm-paidamt'),
+    method: document.getElementById('pm-method').value,
+    invoiceNo: document.getElementById('pm-inv').value.trim(),
+    note: document.getElementById('pm-note').value.trim(),
+  });
+  if (p.paidAt && !p.requestedAt) p.requestedAt = p.paidAt;
+  if (!c.payments) c.payments = [];
+  if (payIdx < 0) c.payments.push(p);
+  touch(c); save(); closeModal('m-pay'); renderPayPanel(c); render();
+  if (p.paidAt && !p.invoiceNo) toast('נרשם תקבול. אל תשכח להפיק חשבונית מס קבלה ולרשום את מספרה.', false, 5000);
+}
+function deletePay() {
+  const c = getClient(); if (!c || payIdx < 0) return;
+  if (!confirm('למחוק את שלב התשלום "' + c.payments[payIdx].name + '"?')) return;
+  c.payments.splice(payIdx, 1);
+  touch(c); save(); closeModal('m-pay'); renderPayPanel(c); render();
+}
+function payQuick(i, mode) {
+  const c = getClient(); if (!c) return;
+  if (mode === 'request') {
+    c.payments[i].requestedAt = todayISO();
+    touch(c); save(); renderPayPanel(c); render();
+    toast('סומן: נשלחה דרישת תשלום. תזכורת תופיע אחרי ' + PAY_OVERDUE_DAYS + ' ימים.');
+    return;
+  }
+  openPayModal(i, mode);
+}
+
+// Called after a task is completed: offer to request the linked payment.
+function checkPaymentTrigger(c, task, before) {
+  // before = שלבי התשלום שכבר היו "מגיעים" לפני הפעולה; מציגים רק את החדשים
+  const hits = (c.payments || []).filter(p => !p.requestedAt && !p.paidAt && payTriggered(c, p) && !(before || new Set()).has(p.pid || p.name));
+  hits.forEach(p => {
+    const tt = payTriggerTask(c, p);
+    const msg = 'השלב "' + (tt ? tt.name : task.name) + '" מזכה בתשלום:\n' + p.name + ' – ' + ils(payGross(c, p)) + ' כולל מע"מ.\n\nלסמן שנשלחה דרישת תשלום היום?\n(ביטול = התשלום יופיע ברשימת "לבקש תשלום")';
+    if (confirm(msg)) {
+      p.requestedAt = todayISO();
+      touch(c); save();
+      if (c.phone && confirm('לפתוח הודעת וואטסאפ ללקוח עם דרישת התשלום?')) window.open(waLink(c, p), '_blank');
+    } else {
+      toast('💰 נוסף לרשימת "לבקש תשלום": ' + p.name);
+    }
+  });
+}
+
+// ---- finance page ----
+let finFilter = 'action';
+function setFinFilter(f, btn) {
+  finFilter = f;
+  document.querySelectorAll('#page-finance .filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderFinance();
+}
+function renderFinance() {
+  const el = document.getElementById('fin-rows'); if (!el) return;
+  const list = scopedClients(false);
+  let fee = 0, received = 0, open = 0, overdue = 0, missingInv = 0, due = 0;
+  const items = [];
+  list.forEach(c => {
+    const m = clientMoney(c);
+    fee += m.feeGross; received += m.received; open += m.open; overdue += m.overdue; missingInv += m.missingInv; due += m.due;
+    (c.payments || []).forEach((p, i) => items.push({ c, p, i, st: payState(c, p) }));
+  });
+  document.getElementById('fin-stats').innerHTML = `
+    <div class="stat-card s-total"><div class="stat-label">שכר טרחה – תיקים פעילים</div><div class="stat-value">${ils(fee)}</div><div class="stat-sub">כולל מע"מ</div></div>
+    <div class="stat-card s-avg"><div class="stat-label">התקבל</div><div class="stat-value">${ils(received)}</div><div class="stat-sub">${fee ? Math.round(received / fee * 100) : 0}% משכר הטרחה</div></div>
+    <div class="stat-card s-high"><div class="stat-label">פתוח לגבייה</div><div class="stat-value">${ils(open)}</div><div class="stat-sub">${due} לבקש · ${overdue} באיחור</div></div>
+    <div class="stat-card s-blocked"><div class="stat-label">חשבוניות חסרות</div><div class="stat-value">${missingInv}</div><div class="stat-sub">שולם בלי חשבונית מס קבלה</div></div>`;
+  const order = { overdue: 0, due: 1, invoice: 2, requested: 3, future: 4, closed: 5 };
+  let shown = items;
+  if (finFilter === 'action') shown = items.filter(x => isActionable(x.st));
+  if (finFilter === 'paid') shown = items.filter(x => x.st === 'closed' || x.st === 'invoice');
+  shown.sort((a, b) => order[a.st] - order[b.st]);
+  const noFee = list.filter(c => !(c.payments || []).length);
+  el.innerHTML = (shown.length ? shown.map(({ c, p, i, st }) => `
+    <div class="t-row fin-row" onclick="openDetail('${c.id}', 'pay')">
+      <div><div class="client-name">${esc(c.name)}</div>${domainTag(c)}</div>
+      <div><div class="task-label">${esc(p.name)} (${Number(p.pct) || 0}%)</div><div class="task-step">${p.requestedAt ? 'דרישה: ' + fmtDate(p.requestedAt) : ''}${p.paidAt ? ' · התקבל: ' + fmtDate(p.paidAt) : ''}</div></div>
+      <div><b>${ils(payGross(c, p))}</b><div class="task-step">${ils(payAmount(c, p))} + מע"מ</div></div>
+      <div>${payBadge(c, p)}</div>
+    </div>`).join('') : '<div class="empty-state"><div class="big">✓</div>אין תשלומים לפעולה</div>') +
+    (noFee.length && finFilter !== 'paid' ? `<div class="fin-nofee">⚠ ${noFee.length} תיקים פעילים בלי שלבי תשלום: ${noFee.slice(0, 8).map(c => `<a onclick="openDetail('${c.id}','pay')">${esc(c.name)}</a>`).join(' · ')}${noFee.length > 8 ? ' …' : ''}</div>` : '');
+}
+
+// ========== DOMAIN FILTER, BOARD (v3) ==========
+let currentDomain = 'all';
+let boardOwner = '';
+let hideDone = false;
+
+function domainTag(c) {
+  const d = domainOf(c);
+  return '<span class="domain-tag dt-' + d + '">' + DOMAINS[d].icon + ' ' + DOMAINS[d].short + '</span>';
+}
+function scopedClients(archived = false) {
+  return clients.filter(c => !!c.archived === archived && (currentDomain === 'all' || domainOf(c) === currentDomain) && matchesSearch(c));
+}
+function setDomain(d) {
+  currentDomain = d;
+  document.querySelectorAll('.domain-btn').forEach(b => b.classList.toggle('active', b.dataset.d === d));
+  render();
+}
+function renderDomainBar() {
+  const el = document.getElementById('domain-bar'); if (!el) return;
+  const act = clients.filter(c => !c.archived);
+  const cnt = d => act.filter(c => d === 'all' || domainOf(c) === d).length;
+  el.innerHTML = ['all', 'arch', 'permit', 'neigh'].map(d =>
+    `<button class="domain-btn${currentDomain === d ? ' active' : ''}" data-d="${d}" onclick="setDomain('${d}')">${d === 'all' ? 'כל התחומים' : DOMAINS[d].icon + ' ' + DOMAINS[d].label} <span class="nav-count">${cnt(d)}</span></button>`
+  ).join('');
+}
+
+function allOwners() {
+  const s = new Set();
+  clients.forEach(c => (c.tasks || []).forEach(t => { if (t.owner) s.add(t.owner); }));
+  return [...s].sort((a, b) => a.localeCompare(b, 'he'));
+}
+function fillOwnerLists() {
+  const owners = allOwners();
+  const dl = document.getElementById('owners-list');
+  if (dl) dl.innerHTML = owners.map(o => `<option value="${esc(o)}">`).join('');
+  const sel = document.getElementById('board-owner');
+  if (sel) {
+    sel.innerHTML = '<option value="">כל האחראים</option>' + owners.map(o => `<option value="${esc(o)}">${esc(o)}</option>`).join('');
+    sel.value = owners.includes(boardOwner) ? boardOwner : '';
+  }
+}
+function setBoardOwner(v) { boardOwner = v; renderBoard(); }
+
+function dueChip(t) {
+  if (!t.due || t.status === 'done') return '';
+  const d = daysSince(t.due);           // positive = late
+  const cls = d > 0 ? 'late' : d === 0 ? 'warn' : d >= -3 ? 'warn' : 'ok';
+  const txt = d > 0 ? 'באיחור ' + d + ' ימים' : d === 0 ? 'היום' : 'יעד ' + fmtDate(t.due);
+  return '<span class="days-badge ' + cls + '">📅 ' + txt + '</span>';
+}
+
+function renderBoard() {
+  const el = document.getElementById('board'); if (!el) return;
+  const groups = { blocked: [], late: [], today: [], week: [], nodue: [], later: [] };
+  scopedClients(false).forEach(c => {
+    ensureTaskIds(c);
+    c.tasks.forEach((t, i) => {
+      if (t.status === 'done') return;
+      const current = t.status === 'active' || t.status === 'blocked';
+      if (!current && !t.due) return;
+      if (boardOwner && t.owner !== boardOwner) return;
+      const item = { c, t, i };
+      if (t.status === 'blocked') return groups.blocked.push(item);
+      if (t.due) {
+        const d = daysSince(t.due);
+        if (d > 0) groups.late.push(item);
+        else if (d === 0) groups.today.push(item);
+        else if (d >= -7) groups.week.push(item);
+        else groups.later.push(item);
+      } else groups.nodue.push(item);
+    });
+  });
+  groups.late.sort((a, b) => a.t.due.localeCompare(b.t.due));
+  groups.week.sort((a, b) => a.t.due.localeCompare(b.t.due));
+  groups.later.sort((a, b) => a.t.due.localeCompare(b.t.due));
+  groups.nodue.sort((a, b) => daysInTask(b.c) - daysInTask(a.c));
+  const titles = {
+    late: '🔴 באיחור', today: '🟡 להיום', week: '📅 השבוע הקרוב', blocked: '⛔ חסומים – ממתינים לגורם חיצוני',
+    nodue: '▶ בטיפול – בלי תאריך יעד', later: '🗓 בהמשך',
+  };
+  const row = ({ c, t, i }) => `<div class="board-row">
+      <div class="board-client" onclick="openDetail('${c.id}')"><div class="client-name">${esc(c.name)}</div>${domainTag(c)}</div>
+      <div onclick="openDetail('${c.id}')" style="cursor:pointer"><div class="task-label">${esc(t.name)}</div>
+        <div class="task-step">${t.phase ? esc(t.phase) + ' · ' : ''}שלב ${i + 1}/${c.tasks.length}${t.note ? ' · 📝 ' + esc(t.note.substring(0, 50)) : ''}</div></div>
+      <div>${t.owner ? '<span class="owner-chip">👤 ' + esc(t.owner) + '</span>' : ''}</div>
+      <div>${dueChip(t) || (t.status === 'active' ? daysBadge(c) : '')}</div>
+      <div class="board-actions">
+        <button class="btn-sm" title="קבע יעד ואחראי" onclick="boardEdit('${c.id}','${t.tid}')">📅</button>
+        ${t.status === 'blocked'
+          ? `<button class="btn-sm" onclick="boardUnblock('${c.id}','${t.tid}')">🔓</button>`
+          : `<button class="btn-complete" onclick="boardComplete('${c.id}','${t.tid}')">✓</button>`}
+      </div>
+    </div>`;
+  const order = ['late', 'today', 'blocked', 'week', 'nodue', 'later'];
+  const html = order.filter(k => groups[k].length).map(k =>
+    `<div class="board-group"><div class="board-title">${titles[k]} <span class="nav-count">${groups[k].length}</span></div>
+      <div class="data-table">${groups[k].map(row).join('')}</div></div>`).join('');
+  el.innerHTML = html || '<div class="empty-state"><div class="big">🎉</div>אין משימות פתוחות</div>';
+}
+
+function findClientTask(cid, tid) {
+  const c = clients.find(x => String(x.id) === String(cid));
+  if (!c) return {};
+  const i = c.tasks.findIndex(t => t.tid === tid);
+  return { c, i };
+}
+function boardComplete(cid, tid) {
+  const { c, i } = findClientTask(cid, tid); if (!c || i < 0) return;
+  completeTaskCore(c, i);
+  render();
+}
+function boardUnblock(cid, tid) {
+  const { c, i } = findClientTask(cid, tid); if (!c || i < 0) return;
+  c.tasks[i].status = 'active'; touch(c); save(); render();
+}
+function boardEdit(cid, tid) {
+  const { c, i } = findClientTask(cid, tid); if (!c || i < 0) return;
+  editingClientId = c.id;
+  openEditTask({ stopPropagation() {} }, i);
+}
+
 // ========== RENDER ==========
-function render() { renderStats(); renderAttention(); renderOverview(); renderClients(); }
+function render() {
+  renderDomainBar(); fillOwnerLists();
+  renderStats(); renderAttention(); renderOverview(); renderClients(); renderArchive(); renderBoard(); renderFinance();
+  const n = clients.filter(c => c.archived).length;
+  const ac = document.getElementById('archive-count'); if (ac) ac.textContent = n ? '(' + n + ')' : '';
+}
 
 function renderStats() {
-  const active = clients.filter(c => !c.archived);
+  const active = scopedClients(false);
   const high = active.filter(c => c.priority === 'high').length;
+  const money = active.reduce((a, c) => { const m = clientMoney(c); a.open += m.open; a.n += m.due + m.overdue + m.missingInv; return a; }, { open: 0, n: 0 });
+  const lateTasks = active.reduce((n, c) => n + c.tasks.filter(t => t.status !== 'done' && t.due && daysSince(t.due) > 0).length, 0);
   const blocked = active.filter(c => c.tasks.some(t => t.status === 'blocked')).length;
-  const avg = active.length ? Math.round(active.reduce((s, c) => s + c.tasks.filter(t => t.status === 'done').length / c.tasks.length, 0) / active.length * 100) : 0;
+  const avg = active.length ? Math.round(active.reduce((s, c) => s + progressPct(c) / 100, 0) / active.length * 100) : 0;
   document.getElementById('stats-row').innerHTML = `
     <div class="stat-card s-total"><div class="stat-label">תיקים פעילים</div><div class="stat-value">${active.length}</div><div class="stat-sub">בטיפול שוטף</div></div>
     <div class="stat-card s-high"><div class="stat-label">עדיפות גבוהה</div><div class="stat-value">${high}</div><div class="stat-sub">דורשים תשומת לב</div></div>
     <div class="stat-card s-blocked"><div class="stat-label">חסומים</div><div class="stat-value">${blocked}</div><div class="stat-sub">ממתינים לגורם חיצוני</div></div>
-    <div class="stat-card s-avg"><div class="stat-label">התקדמות ממוצעת</div><div class="stat-value">${avg}%</div><div class="stat-sub">כלל התיקים</div></div>`;
+    <div class="stat-card s-avg"><div class="stat-label">התקדמות ממוצעת</div><div class="stat-value">${avg}%</div><div class="stat-sub">כלל התיקים</div></div>
+    <div class="stat-card s-total" style="cursor:pointer" onclick="showPage('board')"><div class="stat-label">משימות באיחור</div><div class="stat-value" style="color:${lateTasks ? 'var(--red)' : 'var(--text)'}">${lateTasks}</div><div class="stat-sub">לפי תאריכי יעד</div></div>
+    <div class="stat-card s-high" style="cursor:pointer" onclick="showPage('finance')"><div class="stat-label">פתוח לגבייה</div><div class="stat-value">${ils(money.open)}</div><div class="stat-sub">${money.n} פעולות כספיות</div></div>`;
 }
 
 function renderAttention() {
-  const urgent = clients.filter(c => !c.archived && (c.priority === 'high' || c.tasks.some(t => t.status === 'blocked')));
+  const scope = scopedClients(false);
+  const urgent = scope.filter(c => c.priority === 'high' || c.tasks.some(t => t.status === 'blocked') || isStale(c));
   const el = document.getElementById('attention-chips');
-  if (!urgent.length) { el.innerHTML = '<span style="color:var(--text3);font-size:13px">אין פריטים דחופים כרגע 🎉</span>'; return; }
-  el.innerHTML = urgent.map(c => {
+  const moneyChips = [];
+  scope.forEach(c => (c.payments || []).forEach(p => {
+    const st = payState(c, p);
+    if (st === 'due' || st === 'overdue' || st === 'invoice') {
+      const lbl = st === 'due' ? 'לבקש ' + ils(payGross(c, p)) : st === 'overdue' ? 'באיחור ' + daysSince(p.requestedAt) + ' ימים' : 'להפיק חשבונית';
+      moneyChips.push(`<div class="att-chip" onclick="openDetail('${c.id}','pay')"><span class="chip-dot" style="background:${st === 'overdue' ? 'var(--red)' : st === 'invoice' ? 'var(--purple)' : 'var(--accent)'}"></span><span class="chip-name">💰 ${esc(c.name)}</span><span class="chip-task">${esc(p.name)} · ${lbl}</span></div>`);
+    }
+  }));
+  if (!urgent.length && !moneyChips.length) { el.innerHTML = '<span style="color:var(--text3);font-size:13px">אין פריטים דחופים כרגע 🎉</span>'; return; }
+  el.innerHTML = moneyChips.join('') + urgent.map(c => {
     const ai = getActive(c);
     const isBlocked = c.tasks.some(t => t.status === 'blocked');
-    const color = isBlocked ? 'var(--purple)' : 'var(--red)';
-    return `<div class="att-chip" onclick="openDetail('${c.id}')">
+    const stale = !isBlocked && c.priority !== 'high';
+    const color = isBlocked ? 'var(--purple)' : stale ? 'var(--info)' : 'var(--accent)';
+    return `<div class="att-chip${stale ? ' stale' : ''}" onclick="openDetail('${c.id}')" title="${stale ? 'תקוע ' + daysInTask(c) + ' ימים בשלב הנוכחי' : ''}">
       <span class="chip-dot" style="background:${color}"></span>
       <span class="chip-name">${esc(c.name)}</span>
-      <span class="chip-task">${ai >= 0 ? 'שלב '+(ai+1)+': '+esc(c.tasks[ai].name.substring(0,22)) : 'הושלם'}</span>
+      <span class="chip-task">${ai >= 0 ? 'שלב '+(ai+1)+': '+esc(c.tasks[ai].name.substring(0,22)) : 'הושלם'}${stale ? ' · ' + daysInTask(c) + ' ימים' : ''}</span>
     </div>`;
   }).join('');
 }
@@ -909,23 +1856,25 @@ function buildRows(list) {
   if (!list.length) return '<div class="empty-state"><div class="big">📂</div>אין לקוחות להציג</div>';
   return list.map(c => {
     const ai = getActive(c);
-    const tn = ai >= 0 ? c.tasks[ai].name : '✓ הושלם';
+    const blockedIdx = c.tasks.findIndex(t => t.status === 'blocked');
+    const shownIdx = ai >= 0 ? ai : blockedIdx;
+    const tn = shownIdx >= 0 ? c.tasks[shownIdx].name : '✓ הושלם';
     const done = c.tasks.filter(t => t.status === 'done').length;
-    const pct = Math.round(done / c.tasks.length * 100);
+    const pct = progressPct(c);
     return `<div class="t-row" data-cid="${c.id}">
       <div style="display:flex;align-items:center;gap:10px">
         <div class="row-click" style="cursor:pointer;flex:1">
           <div class="client-name">${esc(c.name)}</div>
           <div class="client-addr">${esc(c.address)}</div>
-          ${daysBadge(c)}
+          ${domainTag(c)} ${daysBadge(c)}
         </div>
         <button class="del-row" data-delid="${c.id}">🗑</button>
       </div>
-      <div><div class="task-label">${ai >= 0 ? esc(tn.substring(0,38)) : tn}</div><div class="task-step">${ai >= 0 ? 'שלב '+(ai+1)+' מתוך '+c.tasks.length : ''}</div></div>
+      <div><div class="task-label">${shownIdx >= 0 ? esc(tn.substring(0,38)) : tn}</div><div class="task-step">${shownIdx >= 0 ? 'שלב '+(shownIdx+1)+' מתוך '+c.tasks.length : ''}</div></div>
       <div><div class="prog-bar"><div class="prog-fill" style="width:${pct}%"></div></div><div class="prog-text">${pct}% (${done}/${c.tasks.length})</div></div>
       <div>${statusBadge(c)}</div>
       <div>${priorityLabel(c.priority)}</div>
-      <div style="font-size:12px;color:var(--text3)">${esc(c.lastUpdate)}</div>
+      <div style="font-size:12px;color:var(--text3)">${esc(lastUpdateText(c))}</div>
     </div>`;
   }).join('');
 }
@@ -947,7 +1896,9 @@ function attachRowEvents(container) {
 }
 
 function renderOverview() {
-  let list = clients.filter(c => !c.archived);
+  let list = scopedClients(false);
+  if (currentFilter === 'high') list = list.filter(c => c.priority === 'high');
+  if (currentFilter === 'stale') list = list.filter(isStale);
   if (currentFilter === 'waiting') list = list.filter(c => getActive(c) === 0);
   if (currentFilter === 'inprog') list = list.filter(c => { const ai = getActive(c); return ai > 0; });
   if (currentFilter === 'blocked') list = list.filter(c => c.tasks.some(t => t.status === 'blocked'));
@@ -958,18 +1909,41 @@ function renderOverview() {
 
 function renderClients() {
   const el = document.getElementById('clients-rows');
-  el.innerHTML = buildRows(clients.filter(c => !c.archived));
+  let list = scopedClients(false);
+  const prio = { high: 0, low: 1 };
+  if (sortMode === 'name') list = [...list].sort((a, b) => String(a.name).localeCompare(String(b.name), 'he'));
+  if (sortMode === 'progress') list = [...list].sort((a, b) => progressPct(b) - progressPct(a));
+  if (sortMode === 'priority') list = [...list].sort((a, b) => (prio[a.priority] ?? 1) - (prio[b.priority] ?? 1));
+  if (sortMode === 'days') list = [...list].sort((a, b) => daysInTask(b) - daysInTask(a));
+  if (sortMode === 'updated') list = [...list].sort((a, b) => String(b.lastUpdateAt || '').localeCompare(String(a.lastUpdateAt || '')));
+  el.innerHTML = buildRows(list);
   attachRowEvents(el);
 }
+
+function renderArchive() {
+  const el = document.getElementById('archive-rows');
+  if (!el) return;
+  el.innerHTML = buildRows(scopedClients(true));
+  attachRowEvents(el);
+}
+
+function setSearch(v) {
+  searchQuery = v.trim();
+  ['search-overview', 'search-clients', 'search-archive', 'search-board', 'search-finance'].forEach(id => {
+    const inp = document.getElementById(id); if (inp && inp.value !== v) inp.value = v;
+  });
+  renderOverview(); renderClients(); renderArchive(); renderBoard(); renderFinance();
+}
+function setSort(v) { sortMode = v; renderClients(); }
 
 // ========== NAVIGATION ==========
 function showPage(page) {
   currentPage = page;
-  ['page-overview','page-clients','page-detail'].forEach(p => document.getElementById(p).classList.add('hidden'));
+  ['page-overview','page-board','page-finance','page-clients','page-archive','page-detail'].forEach(p => document.getElementById(p).classList.add('hidden'));
   document.getElementById('page-' + page).classList.remove('hidden');
-  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
-  if (page === 'overview') document.querySelectorAll('.nav-tab')[0].classList.add('active');
-  if (page === 'clients') document.querySelectorAll('.nav-tab')[1].classList.add('active');
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.toggle('active', t.dataset.page === page));
+  document.getElementById('domain-bar').classList.toggle('hidden', page === 'detail');
+  window.scrollTo(0, 0);
 }
 
 function goBack() { showPage(previousPage === 'detail' ? 'overview' : previousPage); render(); }
@@ -977,7 +1951,7 @@ function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
 
 function setFilter(f, btn) {
   currentFilter = f;
-  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('#page-overview .filter-btn').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
   renderOverview();
 }
@@ -987,6 +1961,10 @@ function openNewClient() {
   document.getElementById('nc-name').value = '';
   document.getElementById('nc-address').value = '';
   document.getElementById('nc-notes').value = '';
+  document.getElementById('nc-phone').value = '';
+  document.getElementById('nc-fee').value = '';
+  document.getElementById('nc-domain').value = currentDomain !== 'all' ? currentDomain : 'arch';
+  fillTypeSelect('nc');
   document.getElementById('m-new-client').classList.remove('hidden');
   setTimeout(() => document.getElementById('nc-name').focus(), 50);
 }
@@ -994,13 +1972,29 @@ function openNewClient() {
 function addClient() {
   const name = document.getElementById('nc-name').value.trim();
   if (!name) { document.getElementById('nc-name').focus(); return; }
-  clients.unshift(createClient({
+  const nc = createClient({
     name, address: document.getElementById('nc-address').value.trim(),
+    domain: document.getElementById('nc-domain').value,
     type: document.getElementById('nc-type').value,
     priority: document.getElementById('nc-priority').value,
     notes: document.getElementById('nc-notes').value.trim(),
-  }));
+    phone: document.getElementById('nc-phone').value.trim(),
+    feeTotal: parseFloat(String(document.getElementById('nc-fee').value).replace(/[^0-9.]/g, '')) || null,
+  });
+  touch(nc);
+  clients.unshift(nc);
   save(); render(); closeModal('m-new-client');
+  openDetail(nc.id);
+  toast('נוצר תיק עם ' + nc.tasks.length + ' משימות מתבנית "' + DOMAINS[nc.domain].label + '"' + (nc.payments.length ? ' ו-' + nc.payments.length + ' שלבי תשלום' : ''));
+}
+
+function fillTypeSelect(prefix, current) {
+  const dom = document.getElementById(prefix + '-domain').value;
+  const sel = document.getElementById(prefix + '-type');
+  const types = [...DOMAINS[dom].types];
+  if (current && !types.includes(current)) types.push(current);
+  sel.innerHTML = types.map(t => `<option value="${esc(t)}">${esc(t)}</option>`).join('');
+  if (current) sel.value = current;
 }
 
 function deleteClient(cid) {
@@ -1008,6 +2002,7 @@ function deleteClient(cid) {
   if (!c) return;
   if (!confirm('למחוק את הלקוח "' + c.name + '"?\nפעולה זו אינה ניתנת לביטול.')) return;
   clients = clients.filter(x => String(x.id) !== String(cid));
+  markDeleted(cid);
   save(); render();
   if (String(editingClientId) === String(cid)) { showPage('overview'); editingClientId = null; }
 }
@@ -1018,7 +2013,7 @@ function deleteCurrentClient() {
 }
 
 // ========== DETAIL VIEW ==========
-function openDetail(id) {
+function openDetail(id, focus) {
   id = parseFloat(id);
   const c = clients.find(x => x.id == id);
   if (!c) return;
@@ -1026,26 +2021,59 @@ function openDetail(id) {
   currentPage = 'detail';
   editingClientId = id;
 
-  document.getElementById('d-name').textContent = c.name;
-  document.getElementById('d-sub').textContent = c.address + ' · ' + c.type + (c.phone ? ' · ' + c.phone : '');
-  document.getElementById('d-days').innerHTML = daysBadge(c);
-
+  fillDetailHeader(c);
   updateDetailProgress(c);
   renderPipeline(c);
   showPage('detail');
+  if (focus === 'pay') setTimeout(() => document.getElementById('pay-panel').scrollIntoView({ behavior: 'smooth', block: 'start' }), 50);
+}
+
+function fillDetailHeader(c) {
+  document.getElementById('d-name').textContent = c.name;
+  const parts = [DOMAINS[domainOf(c)].icon + ' ' + DOMAINS[domainOf(c)].label, c.address, c.type].filter(Boolean).map(esc);
+  if (c.phone) parts.push('<a href="tel:' + esc(String(c.phone).replace(/[^0-9+]/g, '')) + '" dir="ltr">📞 ' + esc(c.phone) + '</a>');
+  document.getElementById('d-sub').innerHTML = parts.join(' · ');
+  document.getElementById('d-days').innerHTML = (c.archived ? '<span class="days-badge warn">📦 בארכיון</span>' : daysBadge(c));
+  const notesEl = document.getElementById('d-notes');
+  notesEl.textContent = c.notes ? '📝 ' + c.notes : '';
+  notesEl.classList.toggle('hidden', !c.notes);
+  document.getElementById('btn-archive').textContent = c.archived ? '↩ החזר מהארכיון' : '📦 העבר לארכיון';
+}
+
+function toggleArchive() {
+  const c = getClient(); if (!c) return;
+  if (!c.archived && getActive(c) >= 0 && !confirm('התיק עדיין לא הושלם. להעביר את "' + c.name + '" לארכיון?')) return;
+  c.archived = !c.archived;
+  touch(c); save(); render(); fillDetailHeader(c);
+  toast(c.archived ? 'התיק הועבר לארכיון' : 'התיק הוחזר לרשימה הפעילה');
 }
 
 function updateDetailProgress(c) {
   const done = c.tasks.filter(t => t.status === 'done').length;
-  const pct = Math.round(done / c.tasks.length * 100);
+  const pct = progressPct(c);
   document.getElementById('d-progress').innerHTML = `<strong>${pct}%</strong> הושלם &nbsp;|&nbsp; ${done} מתוך ${c.tasks.length} משימות`;
 }
 
+function toggleHideDone(v) { hideDone = v; const c = getClient(); if (c) renderPipeline(c); }
+
 function renderPipeline(c) {
+  ensureTaskIds(c);
+  renderPayPanel(c);
   const el = document.getElementById('pipeline');
   let html = '';
+  let lastPhase = null;
+  const payByTask = {};
+  (c.payments || []).forEach(p => { if (p.trigger) (payByTask[p.trigger] = payByTask[p.trigger] || []).push(p); });
   c.tasks.forEach((t, i) => {
     const isLast = i === c.tasks.length - 1;
+    if (t.phase && t.phase !== lastPhase) {
+      const inPhase = c.tasks.filter(x => x.phase === t.phase);
+      const doneIn = inPhase.filter(x => x.status === 'done').length;
+      html += `<div class="phase-head"><span>${esc(t.phase)}</span><span class="nav-count">${doneIn}/${inPhase.length}</span></div>`;
+    }
+    lastPhase = t.phase || lastPhase;
+    if (hideDone && t.status === 'done') return;
+
     let dotCls = 'pd-waiting';
     if (t.status === 'done') dotCls = 'pd-done';
     else if (t.status === 'active') dotCls = 'pd-active';
@@ -1059,20 +2087,19 @@ function renderPipeline(c) {
     const icon = t.status === 'done' ? '✓' : (i + 1);
     const lineCls = t.status === 'done' ? 'pipe-line pl-done' : 'pipe-line';
 
-    // actions
     let actions = '';
     if (t.status === 'active') {
       actions = `<div class="pipe-actions">
         <button class="btn-complete" onclick="completeTask(event,${i})">סמן כהושלם ✓</button>
         <button class="btn-sm" onclick="openTaskNote(event,${i})">✏️ הערה</button>
-        <button class="btn-sm" onclick="openEditTask(event,${i})">✒️ ערוך</button>
+        <button class="btn-sm" onclick="openEditTask(event,${i})">✒️ ערוך / יעד</button>
         <button class="btn-sm" onclick="blockTask(event,${i})">🔒 חסום</button>
       </div>`;
     } else if (t.status === 'blocked') {
       actions = `<div class="pipe-actions">
         <button class="btn-complete" onclick="unblockTask(event,${i})">🔓 בטל חסימה</button>
         <button class="btn-sm" onclick="openTaskNote(event,${i})">✏️ הערה</button>
-        <button class="btn-sm" onclick="openEditTask(event,${i})">✒️ ערוך</button>
+        <button class="btn-sm" onclick="openEditTask(event,${i})">✒️ ערוך / יעד</button>
       </div>`;
     } else if (t.status === 'done') {
       actions = `<div class="pipe-actions">
@@ -1081,12 +2108,14 @@ function renderPipeline(c) {
         <button class="btn-sm" onclick="openEditTask(event,${i})">✒️ ערוך</button>
       </div>`;
     } else {
-      actions = `<div class="pipe-actions"><div class="lock-msg">🔒 ייפתח לאחר השלמת המשימה הקודמת</div><button class="btn-sm" onclick="openEditTask(event,${i})">✒️ ערוך</button></div>`;
+      actions = `<div class="pipe-actions">
+        <button class="btn-sm" onclick="completeTask(event,${i})" title="משימה שבוצעה במקביל, לפני תורה">✓ בוצע במקביל</button>
+        <button class="btn-sm" onclick="openTaskNote(event,${i})">✏️ הערה</button>
+        <button class="btn-sm" onclick="openEditTask(event,${i})">✒️ ערוך / יעד</button>
+      </div>`;
     }
 
     const noteHtml = t.note ? `<div class="pipe-note">📝 ${esc(t.note)}</div>` : '';
-
-    // attachments
     const atts = t.attachments || [];
     const attsHtml = atts.map((a, ai) => {
       const ic = a.type === 'link' ? '🔗' : fileIcon(a.name);
@@ -1095,16 +2124,14 @@ function renderPipeline(c) {
         : `<span class="att-file-name" onclick="downloadFile(event,${i},${ai})" title="הורדה">${esc(a.name)}</span>`;
       return `<div class="att-chip2">${ic} ${nameEl} <button class="att-del-btn" onclick="deleteAtt(event,${i},${ai})">✕</button></div>`;
     }).join('');
-
-    const canAtt = t.status !== 'waiting';
     const attSection = `<div class="att-area">
-      <div class="att-header">📎 מסמכים ${atts.length ? '('+atts.length+')' : ''}</div>
       ${atts.length ? '<div class="att-list">' + attsHtml + '</div>' : ''}
-      ${canAtt ? `<div class="att-btns">
-        <button class="btn-attach" onclick="triggerUpload(event,${i})">⬆ העלה קובץ</button>
+      <div class="att-btns">
+        <button class="btn-attach" onclick="triggerUpload(event,${i})">⬆ קובץ</button>
         <button class="btn-attach" onclick="openLinkModal(event,${i})">🔗 קישור</button>
-      </div>` : '<div style="font-size:11px;color:var(--text3)">ניתן לצרף לאחר פתיחת השלב</div>'}
+      </div>
     </div>`;
+    const pays = (payByTask[t.tid] || []).map(p => `<span class="pay-link" title="שלב תשלום שמופעל בסיום המשימה">💰 ${esc(p.name)} · ${ils(payGross(c, p))}</span> ${payBadge(c, p)}`).join(' ');
 
     html += `<div class="pipe-item">
       <div class="pipe-left">
@@ -1114,16 +2141,19 @@ function renderPipeline(c) {
       <div class="${cardCls}">
         <div class="pipe-title-row">
           <div><span class="pipe-name">${esc(t.name)}</span>${t.custom ? ' <span class="pipe-custom">✦ מותאם</span>' : ''}</div>
-          <div style="display:flex;align-items:center;gap:6px">
-            ${t.status === 'done' ? '<span style="font-size:11px;color:var(--green)">✓ הושלם</span>' : ''}
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+            ${t.owner ? '<span class="owner-chip">👤 ' + esc(t.owner) + '</span>' : ''}
+            ${dueChip(t)}
+            ${t.status === 'done' ? '<span class="done-date">✓ הושלם' + (t.completedAt ? ' ' + fmtDate(t.completedAt) : '') + '</span>' : ''}
             ${t.status === 'active' ? '<span class="badge b-inprog" style="font-size:10px"><span class="bdot"></span>פעיל</span>' : ''}
             ${t.status === 'blocked' ? '<span class="badge b-blocked" style="font-size:10px"><span class="bdot"></span>חסום</span>' : ''}
             <button class="btn-sm-del" onclick="deleteTask(event,${i})">🗑</button>
           </div>
         </div>
-        <div class="pipe-desc">${esc(t.desc)}</div>
+        ${t.desc ? `<div class="pipe-desc">${esc(t.desc)}</div>` : ''}
+        ${pays ? `<div class="pipe-pays">${pays}</div>` : ''}
         ${noteHtml}
-        ${attSection}
+        ${t.status !== 'waiting' || atts.length ? attSection : ''}
         ${actions}
       </div>
     </div>`;
@@ -1134,49 +2164,69 @@ function renderPipeline(c) {
 // ========== TASK ACTIONS ==========
 function getClient() { return clients.find(x => x.id == editingClientId); }
 
+function triggeredSet(c) {
+  return new Set((c.payments || []).filter(p => payTriggered(c, p)).map(p => p.pid || p.name));
+}
+function completeTaskCore(c, idx) {
+  ensureTaskIds(c);
+  const before = triggeredSet(c);
+  const first = c.tasks.findIndex(t => t.status !== 'done');
+  const t = c.tasks[idx];
+  t.status = 'done';
+  t.completedDate = 'הושלם';
+  t.completedAt = new Date().toISOString();
+  normalizeTasks(c);
+  if (idx === first) c.taskStartDate = new Date().toISOString();
+  touch(c); save();
+  checkPaymentTrigger(c, t, before);
+}
+
+function refreshDetail(c) { render(); renderPipeline(c); updateDetailProgress(c); fillDetailHeader(c); }
+
 function completeTask(e, idx) {
   e.stopPropagation();
   const c = getClient(); if (!c) return;
-  c.tasks[idx].status = 'done';
-  c.tasks[idx].completedDate = 'הושלם';
-  if (idx + 1 < c.tasks.length) { c.tasks[idx + 1].status = 'active'; c.taskStartDate = new Date().toISOString(); }
-  c.lastUpdate = 'היום'; save(); render(); renderPipeline(c); updateDetailProgress(c);
+  completeTaskCore(c, idx);
+  refreshDetail(c);
 }
 
 function blockTask(e, idx) {
   e.stopPropagation();
   const c = getClient(); if (!c) return;
-  c.tasks[idx].status = 'blocked'; c.lastUpdate = 'היום'; save(); render(); renderPipeline(c);
+  const why = prompt('ממה המשימה חסומה? (למשל: ממתין לחתימת שכן, לתשובת הוועדה)', c.tasks[idx].note || '');
+  if (why === null) return;
+  if (why.trim()) c.tasks[idx].note = why.trim();
+  c.tasks[idx].status = 'blocked'; touch(c); save(); refreshDetail(c);
 }
 
 function unblockTask(e, idx) {
   e.stopPropagation();
   const c = getClient(); if (!c) return;
-  c.tasks[idx].status = 'active'; c.lastUpdate = 'היום'; save(); render(); renderPipeline(c);
+  c.tasks[idx].status = 'active'; touch(c); save(); refreshDetail(c);
 }
 
 function reopenTask(e, idx) {
   e.stopPropagation();
   const c = getClient(); if (!c) return;
-  if (!confirm('להחזיר את "' + c.tasks[idx].name + '" לטיפול?')) return;
+  if (!confirm('להחזיר את "' + c.tasks[idx].name + '" לטיפול?\nהמשימות שאחריה יחזרו למצב "ממתין".')) return;
+  c.taskStartDate = new Date().toISOString();
   c.tasks.forEach((t, i) => {
     if (i < idx) return;
-    if (i === idx) { t.status = 'active'; t.completedDate = null; }
-    else { t.status = 'waiting'; t.completedDate = null; }
+    t.status = i === idx ? 'active' : 'waiting'; t.completedDate = null; t.completedAt = null;
   });
-  c.lastUpdate = 'היום'; save(); render(); renderPipeline(c); updateDetailProgress(c);
+  normalizeTasks(c);
+  touch(c); save(); refreshDetail(c);
 }
 
 function deleteTask(e, idx) {
   e.stopPropagation();
   const c = getClient(); if (!c) return;
   if (!confirm('למחוק את "' + c.tasks[idx].name + '"?')) return;
+  const tid = c.tasks[idx].tid;
   c.tasks.splice(idx, 1);
-  if (c.tasks.length) {
-    const fnd = c.tasks.findIndex(t => t.status !== 'done');
-    if (fnd >= 0) c.tasks.forEach((t, i) => { if (t.status !== 'done') t.status = i === fnd ? 'active' : 'waiting'; });
-  }
-  c.lastUpdate = 'היום'; save(); render(); renderPipeline(c); updateDetailProgress(c);
+  (c.payments || []).forEach(p => { if (p.trigger === tid) p.trigger = ''; });
+  normalizeTasks(c);
+  touch(c); save(); refreshDetail(c);
 }
 
 // ========== TASK NOTE ==========
@@ -1191,7 +2241,7 @@ function openTaskNote(e, idx) {
 }
 function saveTaskNote() {
   const c = getClient(); if (!c || noteIdx === null) return;
-  c.tasks[noteIdx].note = document.getElementById('tn-input').value; save(); renderPipeline(c); closeModal('m-task-note');
+  c.tasks[noteIdx].note = document.getElementById('tn-input').value; touch(c); save(); renderPipeline(c); closeModal('m-task-note');
 }
 
 // ========== EDIT TASK ==========
@@ -1201,6 +2251,11 @@ function openEditTask(e, idx) {
   const c = getClient(); editTaskIdx = idx;
   document.getElementById('et-name').value = c.tasks[idx].name || '';
   document.getElementById('et-desc').value = c.tasks[idx].desc || '';
+  document.getElementById('et-due').value = c.tasks[idx].due || '';
+  document.getElementById('et-owner').value = c.tasks[idx].owner || '';
+  document.getElementById('et-phase').value = c.tasks[idx].phase || '';
+  const phases = [...new Set(c.tasks.map(t => t.phase).filter(Boolean))];
+  document.getElementById('phases-list').innerHTML = phases.map(p => `<option value="${esc(p)}">`).join('');
   document.getElementById('m-edit-task').classList.remove('hidden');
   setTimeout(() => document.getElementById('et-name').focus(), 50);
 }
@@ -1210,7 +2265,10 @@ function saveEditTask() {
   if (!name) return;
   c.tasks[editTaskIdx].name = name;
   c.tasks[editTaskIdx].desc = document.getElementById('et-desc').value.trim();
-  c.lastUpdate = 'היום'; save(); render(); renderPipeline(c); closeModal('m-edit-task');
+  c.tasks[editTaskIdx].due = document.getElementById('et-due').value;
+  c.tasks[editTaskIdx].owner = document.getElementById('et-owner').value.trim();
+  c.tasks[editTaskIdx].phase = document.getElementById('et-phase').value.trim();
+  touch(c); save(); render(); renderPipeline(c); closeModal('m-edit-task');
 }
 
 // ========== EDIT CLIENT ==========
@@ -1220,7 +2278,8 @@ function openEditClient() {
   document.getElementById('ec-address').value = c.address;
   document.getElementById('ec-phone').value = c.phone || '';
   document.getElementById('ec-notes').value = c.notes || '';
-  document.getElementById('ec-type').value = c.type;
+  document.getElementById('ec-domain').value = domainOf(c);
+  fillTypeSelect('ec', c.type);
   document.getElementById('ec-priority').value = c.priority;
   document.getElementById('m-edit-client').classList.remove('hidden');
 }
@@ -1229,12 +2288,12 @@ function saveEditClient() {
   c.name = document.getElementById('ec-name').value.trim() || c.name;
   c.address = document.getElementById('ec-address').value.trim();
   c.phone = document.getElementById('ec-phone').value.trim();
+  c.domain = document.getElementById('ec-domain').value;
   c.type = document.getElementById('ec-type').value;
   c.priority = document.getElementById('ec-priority').value;
   c.notes = document.getElementById('ec-notes').value.trim();
-  c.lastUpdate = 'היום'; save();
-  document.getElementById('d-name').textContent = c.name;
-  document.getElementById('d-sub').textContent = c.address + ' · ' + c.type + (c.phone ? ' · ' + c.phone : '');
+  touch(c); save();
+  fillDetailHeader(c);
   render(); closeModal('m-edit-client');
 }
 
@@ -1255,16 +2314,21 @@ function saveAddTask() {
   if (!name) return;
   const c = getClient(); if (!c) return;
   const after = parseInt(document.getElementById('at-after').value);
-  c.tasks.splice(after + 1, 0, { name, desc: document.getElementById('at-desc').value.trim(), status: 'waiting', note: '', completedDate: null, attachments: [], custom: true });
-  const fnd = c.tasks.findIndex(t => t.status !== 'done');
-  c.tasks.forEach((t, i) => { if (t.status === 'done') return; t.status = i === fnd ? 'active' : 'waiting'; });
-  c.lastUpdate = 'היום'; save(); render(); renderPipeline(c); updateDetailProgress(c); closeModal('m-add-task');
+  const prevPhase = after >= 0 ? (c.tasks[after].phase || '') : (c.tasks[0] ? c.tasks[0].phase || '' : '');
+  c.tasks.splice(after + 1, 0, { tid: newTid(), phase: prevPhase, name, desc: document.getElementById('at-desc').value.trim(), status: 'waiting', note: '', completedDate: null, attachments: [], custom: true, due: '', owner: '' });
+  normalizeTasks(c);
+  touch(c); save(); render(); renderPipeline(c); updateDetailProgress(c); closeModal('m-add-task');
 }
 
 // ========== DUPLICATE ==========
 function openDuplicate() {
   document.getElementById('dup-name').value = '';
   document.getElementById('dup-address').value = '';
+  const src = getClient();
+  const sel = document.getElementById('dup-type');
+  const types = [...DOMAINS[domainOf(src)].types]; if (src.type && !types.includes(src.type)) types.push(src.type);
+  sel.innerHTML = types.map(t => `<option value="${esc(t)}">${esc(t)}</option>`).join('');
+  sel.value = src.type || types[0];
   document.getElementById('m-duplicate').classList.remove('hidden');
   setTimeout(() => document.getElementById('dup-name').focus(), 50);
 }
@@ -1272,18 +2336,24 @@ function saveDuplicate() {
   const name = document.getElementById('dup-name').value.trim();
   if (!name) return;
   const source = getClient(); if (!source) return;
-  const tasks = source.tasks.map((t, i) => ({
-    name: t.name, desc: t.desc, status: i === 0 ? 'active' : 'waiting',
-    note: '', completedDate: null, attachments: [], custom: t.custom || false,
-  }));
+  ensureTaskIds(source);
+  const tidMap = {};
+  const tasks = source.tasks.map((t, i) => {
+    const tid = newTid(); tidMap[t.tid] = tid;
+    return { tid, phase: t.phase || '', name: t.name, desc: t.desc, status: i === 0 ? 'active' : 'waiting',
+      note: '', completedDate: null, attachments: [], custom: t.custom || false, due: '', owner: t.owner || '' };
+  });
+  const payments = (source.payments || []).map(p => ({ pid: newTid(), name: p.name, pct: p.pct, amount: null,
+    trigger: tidMap[p.trigger] || '', triggerOn: p.triggerOn || 'done', dueDate: '', requestedAt: '', paidAt: '', paidAmount: null, method: '', invoiceNo: '', note: '' }));
   const nc = {
     id: makeId(), name, address: document.getElementById('dup-address').value.trim(),
     type: document.getElementById('dup-type').value,
     priority: document.getElementById('dup-priority').value,
     phone: '', notes: '', tasks, lastUpdate: 'היום', archived: false,
     taskStartDate: new Date().toISOString(),
+    domain: domainOf(source), feeTotal: null, vatRate: VAT_RATE, payments,
   };
-  clients.unshift(nc); save(); render(); closeModal('m-duplicate'); openDetail(nc.id);
+  touch(nc); clients.unshift(nc); save(); render(); closeModal('m-duplicate'); openDetail(nc.id);
 }
 
 // ========== ATTACHMENTS ==========
@@ -1297,11 +2367,13 @@ function triggerUpload(e, taskIdx) {
 function handleUpload(files, taskIdx) {
   const c = getClient(); if (!c) return;
   if (!c.tasks[taskIdx].attachments) c.tasks[taskIdx].attachments = [];
+  const big = Array.from(files).filter(f => f.size > 2 * 1024 * 1024);
+  if (big.length && !confirm('קבצים גדולים (מעל 2MB) מאטים את המערכת לכל המשתמשים:\n' + big.map(f => f.name + ' — ' + (f.size/1048576).toFixed(1) + 'MB').join('\n') + '\n\nמומלץ לשמור אותם ב-Google Drive ולהוסיף קישור.\nלהעלות בכל זאת?')) return;
   Array.from(files).forEach(file => {
     const reader = new FileReader();
     reader.onload = ev => {
       c.tasks[taskIdx].attachments.push({ type: 'file', name: file.name, size: file.size, dataUrl: ev.target.result });
-      save(); renderPipeline(c);
+      touch(c); save(); renderPipeline(c);
     };
     reader.readAsDataURL(file);
   });
@@ -1321,14 +2393,14 @@ function saveLink() {
   if (!name || !url) return;
   const c = getClient(); if (!c || linkTaskIdx === null) return;
   if (!c.tasks[linkTaskIdx].attachments) c.tasks[linkTaskIdx].attachments = [];
-  c.tasks[linkTaskIdx].attachments.push({ type: 'link', name, url });
-  save(); renderPipeline(c); closeModal('m-add-link');
+  c.tasks[linkTaskIdx].attachments.push({ type: 'link', name, url: /^[a-z][a-z0-9+.-]*:/i.test(url) ? url : 'https://' + url });
+  touch(c); save(); renderPipeline(c); closeModal('m-add-link');
 }
 function deleteAtt(e, taskIdx, attIdx) {
   e.stopPropagation();
   const c = getClient(); if (!c) return;
   if (!confirm('להסיר?')) return;
-  c.tasks[taskIdx].attachments.splice(attIdx, 1); save(); renderPipeline(c);
+  c.tasks[taskIdx].attachments.splice(attIdx, 1); touch(c); save(); renderPipeline(c);
 }
 function downloadFile(e, taskIdx, attIdx) {
   e.stopPropagation();
@@ -1412,6 +2484,8 @@ async function importBackupFile(event) {
     } catch (_) {}
 
     clients = JSON.parse(JSON.stringify(importedClients));
+    fullReplacePending = true;
+    dirty.clear(); deleted.clear();
     const ok = await save();
 
     if (!ok) {
@@ -1450,6 +2524,26 @@ window.openLinkModal = openLinkModal; window.saveLink = saveLink;
 window.deleteAtt = deleteAtt; window.downloadFile = downloadFile;
 window.exportBackup = exportBackup; window.openImportBackup = openImportBackup;
 window.importBackupFile = importBackupFile;
+window.setSearch = setSearch; window.setSort = setSort; window.toggleArchive = toggleArchive;
+Object.assign(window, { setDomain, setBoardOwner, boardComplete, boardUnblock, boardEdit, toggleHideDone,
+  openFeeModal, saveFee, createPaymentsFromTemplate, openPayModal, savePay, deletePay, payQuick,
+  setFinFilter, fillTypeSelect });
+
+// Keyboard: Esc closes the open window, Enter saves it (not inside a multi-line field).
+document.addEventListener('keydown', (e) => {
+  const open = [...document.querySelectorAll('.modal-overlay')].find(m => !m.classList.contains('hidden'));
+  if (!open) return;
+  if (e.key === 'Escape') { open.classList.add('hidden'); return; }
+  if (e.key === 'Enter' && e.target.tagName === 'INPUT') {
+    e.preventDefault();
+    open.querySelector('.btn-save')?.click();
+  }
+});
+
+// Warn before closing the page while changes are not yet saved to the cloud.
+window.addEventListener('beforeunload', (e) => {
+  if (isSaving || queuedSave || (hasPendingChanges() && !loadOk)) { e.preventDefault(); e.returnValue = ''; }
+});
 
 load();
 </script>
