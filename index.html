@@ -621,6 +621,8 @@ setTimeout(function(){ if (!window.__afReady) __afMsg('המערכת לא נטע�
       <div class="bar-tools">
         <input class="search-input" id="search-board" placeholder="🔍 חיפוש לקוח..." oninput="setSearch(this.value)">
         <select class="sort-select" id="board-owner" onchange="setBoardOwner(this.value)"></select>
+        <button class="btn-sm" onclick="openWorksheet('day')" title="דף משימות להיום, להדפסה או לשליחה">📄 דף יומי</button>
+        <button class="btn-sm" onclick="openWorksheet('week')" title="דף משימות לשבוע הקרוב, להדפסה או לשליחה">📄 דף שבועי</button>
       </div>
     </div>
     <div id="board"></div>
@@ -1886,6 +1888,89 @@ function renderBoard() {
       <div class="data-table">${groups[k].map(row).join('')}</div></div>`).join('');
   el.innerHTML = html || '<div class="empty-state"><div class="big">🎉</div>אין משימות פתוחות</div>';
 }
+
+// ========== DAILY / WEEKLY WORKSHEET ==========
+function collectWorksheet(kind) {
+  const horizon = kind === 'week' ? 7 : 0;
+  const g = { late: [], today: [], upcoming: [], blocked: [], nodue: [] };
+  scopedClients(false).forEach(c => {
+    ensureTaskIds(c);
+    (c.tasks || []).forEach((t, i) => {
+      if (t.status === 'done') return;
+      if (boardOwner && t.owner !== boardOwner) return;
+      const current = t.status === 'active' || t.status === 'blocked';
+      const item = { c, t, i };
+      if (t.status === 'blocked') return g.blocked.push(item);
+      if (t.due) {
+        const d = daysSince(t.due);
+        if (d > 0) g.late.push(item);
+        else if (d === 0) g.today.push(item);
+        else if (-d <= horizon) g.upcoming.push(item);
+      } else if (current) g.nodue.push(item);
+    });
+  });
+  ['late', 'upcoming'].forEach(k => g[k].sort((a, b) => a.t.due.localeCompare(b.t.due)));
+  const pays = [];
+  scopedClients(false).forEach(c => (c.payments || []).forEach(p => {
+    const st = payState(c, p);
+    if (st === 'due' || st === 'overdue' || st === 'invoice') pays.push({ c, p, st });
+  }));
+  return { g, pays };
+}
+function openWorksheet(kind) {
+  const { g, pays } = collectWorksheet(kind);
+  const title = (kind === 'week' ? 'דף משימות שבועי' : 'דף משימות יומי') + (boardOwner ? ' – ' + boardOwner : '');
+  const dateTxt = fmtDate(todayISO());
+  const sections = [
+    ['late', '🔴 באיחור'], ['today', '🟡 להיום'],
+    ...(kind === 'week' ? [['upcoming', '📅 בשבוע הקרוב']] : []),
+    ['nodue', '▶ בטיפול – בלי תאריך יעד'], ['blocked', '⛔ חסומים – ממתינים לגורם חיצוני'],
+  ];
+  let html = '', txt = '*' + title + ' – ' + dateTxt + '*\n';
+  sections.forEach(([k, label]) => {
+    const list = g[k]; if (!list.length) return;
+    html += `<h2>${label} <span class="n">(${list.length})</span></h2><table class="t"><tr><th class="cb"></th><th>לקוח</th><th>משימה</th><th>אחראי</th><th>יעד</th><th>הערה</th></tr>`;
+    txt += '\n' + label + '\n';
+    list.forEach(({ c, t }) => {
+      html += `<tr><td class="cb">☐</td><td>${esc(c.name)}</td><td>${esc(t.name)}</td><td>${esc(t.owner || '')}</td><td>${t.due ? fmtDate(t.due) : ''}</td><td>${esc((t.note || '').substring(0, 80))}</td></tr>`;
+      txt += '• ' + c.name + ' – ' + t.name + (t.owner ? ' (' + t.owner + ')' : '') + (t.due ? ' · ' + fmtDate(t.due) : '') + '\n';
+    });
+    html += '</table>';
+  });
+  if (pays.length) {
+    html += `<h2>💰 לטיפול כספי <span class="n">(${pays.length})</span></h2><table><tr><th class="cb"></th><th>לקוח</th><th>תשלום</th><th>סכום</th><th>מצב</th></tr>`;
+    txt += '\n💰 לטיפול כספי\n';
+    pays.forEach(({ c, p, st }) => {
+      const amt = p.amount != null && p.amount !== '' ? Number(p.amount).toLocaleString('he-IL') + ' ₪' : (p.pct ? p.pct + '%' : '');
+      html += `<tr><td class="cb">☐</td><td>${esc(c.name)}</td><td>${esc(p.name || '')}</td><td>${amt}</td><td>${PAY_LABEL[st]}</td></tr>`;
+      txt += '• ' + c.name + ' – ' + (p.name || 'תשלום') + (amt ? ' · ' + amt : '') + ' · ' + PAY_LABEL[st] + '\n';
+    });
+    html += '</table>';
+  }
+  if (!html) { html = '<p class="empty">אין משימות פתוחות לתקופה הזאת.</p>'; txt += '\nאין משימות פתוחות.'; }
+  const w = window.open('', '_blank');
+  if (!w) { alert('הדפדפן חסם את החלון. יש לאשר חלונות קופצים לאתר ולנסות שוב.'); return; }
+  w.document.write(`<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8"><title>${esc(title)}</title>
+<style>
+body{font-family:Arial,sans-serif;color:#1A1A1A;margin:24px;font-size:13px}
+h1{font-size:20px;margin:0 0 2px} .sub{color:#666;margin-bottom:14px}
+h2{font-size:15px;margin:18px 0 6px;border-bottom:2px solid #C5A059;padding-bottom:3px} .n{color:#888;font-weight:normal}
+table{width:100%;border-collapse:collapse} th,td{border:1px solid #ddd;padding:5px 7px;text-align:right;vertical-align:top}
+th{background:#F3F6F9;font-weight:bold} td.cb,th.cb{width:22px;text-align:center}
+table.t{table-layout:fixed} table.t th:nth-child(2){width:18%} table.t th:nth-child(3){width:32%} table.t th:nth-child(4){width:11%} table.t th:nth-child(5){width:11%}
+.tools{margin-bottom:14px} .tools button{background:#C5A059;color:#fff;border:0;border-radius:6px;padding:7px 14px;margin-left:6px;cursor:pointer;font-size:13px}
+.empty{color:#666} @media print{.tools{display:none} body{margin:10mm}}
+</style></head><body>
+<div class="tools"><button onclick="window.print()">🖨 הדפסה / שמירה כ-PDF</button><button id="cp">📋 העתקת טקסט לוואטסאפ</button><span id="ok" style="color:#2e7d32"></span></div>
+<h1>${esc(title)}</h1><div class="sub">ArchFlow · ${dateTxt}</div>${html}
+</body></html>`);
+  w.document.close();
+  w.document.getElementById('cp').onclick = () => {
+    w.navigator.clipboard.writeText(txt).then(() => { w.document.getElementById('ok').textContent = '✓ הועתק'; },
+      () => { w.prompt('העתיקו את הטקסט:', txt); });
+  };
+}
+window.openWorksheet = openWorksheet;
 
 function findClientTask(cid, tid) {
   const c = clients.find(x => String(x.id) === String(cid));
